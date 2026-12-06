@@ -14,6 +14,8 @@
 
 - [开发进度与导入说明](docs/ai/DESKTOP_IMPORT_2026-12-06.md)：阶段依据、已知缺项和后续维护入口。
 - [逐文件来源及 SHA-256](docs/ai/import_manifest_2026-12-06.json)：桌面文件与 Git 中保存位置的对应关系。
+- [原目录核对与清理记录](docs/ai/DESKTOP_CLEANUP_2026-12-06.md)：三个桌面原目录已核对后删除，本地继续使用这份统一仓库。
+- [早期本地快照归档](https://github.com/keilking66/stereo-vision/tree/archive/local-snapshots-2026-12-06)：删除前额外恢复的 32 份源码与标定资料快照；独立保存，不作为当前活动标定。
 - [历史 ERP 交互网页](demo/stereo_erp_demo.html)：使用 `run_qv_duiw4` 旧照片，下载后可离线打开。
 - [原始分享资料](sharing/)：保留原来的网页、绘图文字、SGBM 点云和协作包。
 - [历史交付 ZIP](deliverables/)：保留各份原包和历史参数，便于按原样转发。

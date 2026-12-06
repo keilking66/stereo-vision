@@ -21,12 +21,17 @@ class ErpGrid:
     cv: float        # α = alpha_c 所在的行
     beta_c: float
     alpha_c: float
+    step_y: float | None = None  # 缩放高度取整时，纵向角度步长可能与横向不同。
+
+    @property
+    def vertical_step(self):
+        return self.step if self.step_y is None else self.step_y
 
     def angles(self, u, v):
-        return (u - self.cu) * self.step + self.beta_c, (v - self.cv) * self.step + self.alpha_c
+        return (u - self.cu) * self.step + self.beta_c, (v - self.cv) * self.vertical_step + self.alpha_c
 
     def pixels(self, beta, alpha):
-        return (beta - self.beta_c) / self.step + self.cu, (alpha - self.alpha_c) / self.step + self.cv
+        return (beta - self.beta_c) / self.step + self.cu, (alpha - self.alpha_c) / self.vertical_step + self.cv
 
     def resized(self, width):
         """按像素中心对齐的方式缩放，与 cv.resize 的取样位置一致。"""
@@ -34,7 +39,14 @@ class ErpGrid:
         height = max(1, round(self.height * scale))
         return ErpGrid(width, height, self.step / scale,
                        (self.cu + 0.5) * scale - 0.5, (self.cv + 0.5) * height / self.height - 0.5,
-                       self.beta_c, self.alpha_c)
+                       self.beta_c, self.alpha_c, self.vertical_step * self.height / height)
+
+
+@dataclass
+class ErpReprojection:
+    """匹配图的角度网格与有符号基线；与针孔 Q 重投影明确区分。"""
+    grid: ErpGrid
+    camera1_x_cm: float
 
 
 def rays_from_angles(beta, alpha):
@@ -81,7 +93,9 @@ def erp_maps(grid, matrix, distortion, rectify_rotation, image_size):
     pixel_x, pixel_y, usable = project_rays(rays @ rectify_rotation, matrix, distortion)
     width, height = image_size
     inside = usable & (pixel_x >= 0) & (pixel_x < width - 1) & (pixel_y >= 0) & (pixel_y < height - 1)
-    return pixel_x.astype(np.float32), pixel_y.astype(np.float32), inside
+    # 无效射线必须显示为黑色，也不能参与匹配。
+    return (np.where(inside, pixel_x, -1).astype(np.float32),
+            np.where(inside, pixel_y, -1).astype(np.float32), inside)
 
 
 def image_points_to_erp(points, grid, matrix, distortion, rectify_rotation):
@@ -112,5 +126,5 @@ def disparity_to_points(disparity, grid, camera1_x):
     beta1 = beta0 + delta
     with np.errstate(divide='ignore', invalid='ignore'):
         distance = -camera1_x * np.cos(beta1) / np.sin(delta)   # 正弦定理
-    points = rays_from_angles(beta0, alpha) * distance[..., None]
+        points = rays_from_angles(beta0, alpha) * distance[..., None]
     return points, distance

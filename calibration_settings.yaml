@@ -1,36 +1,27 @@
-# 按 USB 端口固定相机编号。两个设备报告了同样的序列号。
-camera0: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:3:1.0-video-index0
-camera1: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:9:1.0-video-index0
-
-# 两台相机共同使用的采集分辨率。
+# 设备节点是示例。先运行 ./run.sh devices，再用 ./run.sh configure 绑定两台相机。
+camera0: /dev/video0
+camera1: /dev/video2
 frame_width: 1280
 frame_height: 720
-# MJPG 是相机端压缩传输格式，两路 720p 实测均可达到 30 帧/秒。
 capture_fourcc: MJPG
 capture_fps: 30
-# 只接收驱动时间戳相差不超过此数值的双摄帧，单位毫秒。
 capture_max_delta_ms: 15
-
-# 两路共同使用的手动设置。曝光单位是 0.1 毫秒，100 即 10 毫秒。
 capture_controls:
   exposure_time_absolute: 100
   focus_absolute: 220
-  white_balance_temperature: 4600
+  white_balance_automatic: 1
   brightness: 0
   contrast: 32
   saturation: 64
   hue: 0
   gamma: 100
   gain: 0
-  power_line_frequency: 1  # 50 Hz
+  power_line_frequency: 1
   sharpness: 4
   backlight_compensation: 16
-
-view_resize: 1
-
-# 横竖对齐填 symmetric。相邻行横向错开半个同排点距时填 asymmetric。
+view_resize: 2
 circle_grid_layout: symmetric
-circle_grid_columns: 7  # 每行几个黑点
-circle_grid_rows: 6  # 总共几行
-circle_grid_column_spacing_cm: 1  # 同一行相邻两个点的中心距，单位为厘米
-circle_grid_row_spacing_cm: 1  # 相邻两行之间的垂直距离，单位为厘米
+circle_grid_columns: 7
+circle_grid_rows: 6
+circle_grid_column_spacing_cm: 1
+circle_grid_row_spacing_cm: 1

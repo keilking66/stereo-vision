@@ -7,3 +7,10 @@ __pycache__/
 /reproduction/
 /demo/verification/page*.png
 /demo/verification/browser_*.json
+
+/.venv/
+/.pytest_cache/
+/calibration_runs/
+/active_calibration.txt
+/diagnostics/
+/deployment/matplotlib/

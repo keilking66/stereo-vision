@@ -10,9 +10,14 @@ import sys
 from scipy import linalg
 import yaml
 import os
+from calibration_quality import calibration_quality, activate_calibration
 
 # 保存从 calibration_settings.yaml 读取的标定配置。
 calibration_settings = {}
+
+# 默认 30 次会使强畸变、离轴图像的内参尚未收敛就停止。
+# 保留默认畸变模型（自由拟合 k3），只延长优化并设置明确的停止精度。
+CALIBRATION_CRITERIA = (cv.TERM_CRITERIA_EPS | cv.TERM_CRITERIA_MAX_ITER, 200, 1e-9)
 
 # 给定两个投影矩阵 P1、P2 和同一物点在两幅图中的像素坐标，通过三角测量求出三维点。
 def DLT(P1, P2, point1, point2):
@@ -268,9 +273,10 @@ def calibrate_camera_for_intrinsic_parameters(images_prefix, review=True):
     image_size = (calibration_settings['frame_width'], calibration_settings['frame_height'])
     image_points = [centers for _, centers in accepted]
     print(f'{Path(images_prefix).name} 正在用 {len(accepted)} 张照片计算内参。', flush=True)
-    # 使用原开源版的 OpenCV 默认求解设置。
+    # 继续使用 OpenCV 默认模型，但不能依赖默认的 30 次迭代上限。
     rms, matrix, distortion, rotations, translations = cv.calibrateCamera(
         [objp] * len(accepted), image_points, image_size, None, None,
+        criteria=CALIBRATION_CRITERIA,
     )
     sample_errors = {}
     for (filename, centers), rotation, translation in zip(accepted, rotations, translations):
@@ -287,6 +293,7 @@ def calibrate_camera_for_intrinsic_parameters(images_prefix, review=True):
         'rms_px': float(rms),
         'mean_reprojection_px': mean_error,
         'median_grid_width_px': board_width,
+        'solver_criteria': {'max_iterations': CALIBRATION_CRITERIA[1], 'epsilon': CALIBRATION_CRITERIA[2]},
         'per_image_mean_px': sample_errors,
     }
 
@@ -339,10 +346,9 @@ def stereo_calibrate(mtx0, dist0, mtx1, dist1, frames_prefix_c0, frames_prefix_c
     left_points = [left for _, left, _ in accepted]
     right_points = [right for _, _, right in accepted]
     print(f'正在用 {len(accepted)} 对照片计算双目外参。', flush=True)
-    criteria = (cv.TERM_CRITERIA_EPS | cv.TERM_CRITERIA_MAX_ITER, 100, 0.001)
     rms, _, _, _, _, rotation, translation, _, _ = cv.stereoCalibrate(
         [objp] * len(accepted), left_points, right_points,
-        mtx0, dist0, mtx1, dist1, image_size, criteria=criteria, flags=cv.CALIB_FIX_INTRINSIC,
+        mtx0, dist0, mtx1, dist1, image_size, criteria=CALIBRATION_CRITERIA, flags=cv.CALIB_FIX_INTRINSIC,
     )
     left_rotation, right_rotation, left_projection, right_projection, Q, _, _ = cv.stereoRectify(
         mtx0, dist0, mtx1, dist1, image_size, rotation, translation,
@@ -371,6 +377,7 @@ def stereo_calibrate(mtx0, dist0, mtx1, dist1, frames_prefix_c0, frames_prefix_c
         'matched_pairs': len(matched),
         'rms_px': float(rms),
         'baseline_cm': baseline,
+        'solver_criteria': {'max_iterations': CALIBRATION_CRITERIA[1], 'epsilon': CALIBRATION_CRITERIA[2]},
         'disparity_axis': 'y' if vertical else 'x',
         'rectified_alignment_median_px': float(median),
         'rectified_alignment_p95_px': float(p95),
@@ -579,6 +586,7 @@ def main():
                         help='用已有 frames 和 frames_pair 重算，无需打开相机')
     parser.add_argument('--reuse-intrinsics', type=Path, metavar='标定报告',
                         help='沿用指定 YAML 内参，只拍摄并计算双目外参')
+    parser.add_argument('--activate', action='store_true', help='参数保存且通过基本质量检查后设为实时标定')
     args = parser.parse_args()
     parse_calibration_settings_file(args.config)
     calibration_pattern()
@@ -586,6 +594,8 @@ def main():
     runs = Path('calibration_runs')
     runs.mkdir(exist_ok=True)
     result_dir = Path(tempfile.mkdtemp(prefix='run_', dir=runs))
+    (result_dir / 'calibration_settings.yaml').write_text(
+        yaml.safe_dump(calibration_settings, sort_keys=False, allow_unicode=True), encoding='utf-8')
     source_dir = args.offline.resolve() if args.offline is not None else result_dir
     print(f'本轮输出目录：{result_dir}', flush=True)
     review = args.offline is None
@@ -619,6 +629,8 @@ def main():
     save_extrinsic_calibration_parameters(identity, zero, rotation, translation, output_dir=output_dir)
     report = {
         'settings': calibration_settings,
+        'acquisition_mode': 'live' if review else 'offline',
+        'images_source': str(source_dir.resolve()),
         'validation_data': 'calibration_images',
         'camera0': {'camera_matrix': left_matrix.tolist(), 'distort_coeffs': left_dist.ravel().tolist(),
                     **left_stats},
@@ -630,10 +642,21 @@ def main():
     }
     if args.reuse_intrinsics is not None:
         report['intrinsics_source'] = str(args.reuse_intrinsics)
+    quality = calibration_quality(report)
+    report['quality_check'] = quality
     report_path = output_dir / 'stereo_calibration.yaml'
     report_path.write_text(yaml.safe_dump(report, sort_keys=False, allow_unicode=True), encoding='utf-8')
-    print(f'参数和误差已保存到 {report_path}。基线还需要与实测镜头间距核对。')
+    print(f'计算已完成，参数和误差已保存到 {report_path}。基线还需要与实测镜头间距核对。')
+    if not quality['passed']:
+        print('本轮未通过基本质量检查，不启用、不进入实时预览；原始照片和结果均已保留。')
+        for reason in quality['reasons']:
+            print(f'  - {reason}')
+        return
+    if args.activate:
+        activate_calibration(report, output_dir)
+        print('已设为本机实时深度使用的标定参数。')
     if review:
+        print('标定计算已结束，进入坐标轴预览。点击预览窗口后按 Esc 退出。', flush=True)
         check_calibration('camera0', (left_matrix, left_dist, identity, zero),
                           'camera1', (right_matrix, right_dist, rotation, translation), _zshift=60.)
 

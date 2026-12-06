@@ -8,17 +8,23 @@ import numpy as np
 
 
 class RaftMatcher:
-    def __init__(self, directory):
+    def __init__(self, directory, iterations=None, variant='realtime'):
+        if variant not in ('realtime', 'middlebury'):
+            raise ValueError(f'未知的 RAFT-Stereo 权重：{variant}')
+        realtime = variant == 'realtime'
         source = directory / 'RAFT-Stereo'
-        weights = directory / 'models' / 'raftstereo-realtime.pth'
+        weights = directory / 'models' / f'raftstereo-{variant}.pth'
         if not (source / 'core' / 'raft_stereo.py').is_file() or not weights.is_file():
-            raise RuntimeError(f'找不到 RAFT-Stereo 源码或其官方实时权重：{directory}')
+            raise RuntimeError(f'找不到 RAFT-Stereo 源码 {source} 或权重 {weights}。')
         try:
             import torch
         except ImportError as error:
-            raise RuntimeError('请使用已安装 CUDA 版 PyTorch 的 RAFT-Stereo Python 环境。') from error
-        if not torch.cuda.is_available():
-            raise RuntimeError('RAFT-Stereo 需要可用的 NVIDIA CUDA 环境。')
+            raise RuntimeError('请在项目 Python 环境中安装 CPU 或 CUDA 版 PyTorch。') from error
+        self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        if iterations is None:
+            iterations = 7 if realtime else 32
+        self.iterations = iterations
+        self.checkpoint = weights.name
         sys.path.insert(0, str(source))
         try:
             from core.raft_stereo import RAFTStereo
@@ -27,16 +33,17 @@ class RaftMatcher:
             sys.path.pop(0)
         settings = SimpleNamespace(
             hidden_dims=[128] * 3, corr_implementation='reg',
-            corr_levels=4, corr_radius=4, n_downsample=3, n_gru_layers=2,
-            shared_backbone=True, slow_fast_gru=True, context_norm='batch',
-            mixed_precision=True,
+            corr_levels=4, corr_radius=4, n_downsample=3 if realtime else 2,
+            n_gru_layers=2 if realtime else 3, shared_backbone=realtime,
+            slow_fast_gru=realtime, context_norm='batch',
+            mixed_precision=self.device.type == 'cuda',
         )
         self.torch = torch
         self.padder = InputPadder
         self.model = RAFTStereo(settings)
         state = torch.load(weights, map_location='cpu', weights_only=True)
         self.model.load_state_dict({key.removeprefix('module.'): value for key, value in state.items()})
-        self.model.cuda().eval()
+        self.model.to(self.device).eval()
 
     def __call__(self, images, masks, axis, sign):
         if not sign:
@@ -50,13 +57,13 @@ class RaftMatcher:
             masks = [mask[:, ::-1] for mask in masks]
 
         first, second = [cv.cvtColor(image, cv.COLOR_BGR2RGB) for image in images]
-        # 翻转后交换输入跑反向匹配，两张视差同时送进 GPU。
+        # 翻转后交换输入跑反向匹配，正反向共用一次批推理。
         batch = [np.stack([first, second[:, ::-1]]), np.stack([second, first[:, ::-1]])]
-        tensors = [self.torch.from_numpy(item).permute(0, 3, 1, 2).to('cuda', dtype=self.torch.float32)
+        tensors = [self.torch.from_numpy(item).permute(0, 3, 1, 2).to(self.device, dtype=self.torch.float32)
                    for item in batch]
         pad = self.padder(tensors[0].shape, divis_by=32)
         with self.torch.inference_mode():
-            _, flow = self.model(*pad.pad(*tensors), iters=7, test_mode=True)
+            _, flow = self.model(*pad.pad(*tensors), iters=self.iterations, test_mode=True)
         direct, reverse = -pad.unpad(flow)[:, 0].float().cpu().numpy()
         reverse = reverse[:, ::-1]
         row, col = np.indices(direct.shape)

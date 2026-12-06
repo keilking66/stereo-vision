@@ -1,0 +1,22 @@
+{
+  "python": "3.11.13 (main, Sep 18 2025, 19:46:39) [Clang 20.1.4 ]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.7.0",
+    "torchvision": null,
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "PyYAML": "6.0.4",
+    "opencv-python": "5.1.0.95"
+  },
+  "torch_runtime": "2.7.0+cu126",
+  "cuda_available": true,
+  "opencv_runtime": "5.1.0",
+  "snapshot_time_asia_shanghai": "2026-11-23T21:43:15+08:00",
+  "model_sha256": "bf296740354438cdb318e3873117d2c742de1f95881e42047c7d608368930489",
+  "model_filename": "raftstereo-realtime.pth",
+  "raft_source_commit": "6e93ed2169bd858dbb43033988563f3b0bb49506",
+  "project_upstream_head": "7e73caa9fd2c336338a7eeade20aea3ffe18c412",
+  "project_worktree_dirty": true,
+  "diagnostic_scope": "short capture, offline inference and natural-feature alignment only; no independent known-distance acceptance"
+}

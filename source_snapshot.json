@@ -1,0 +1,815 @@
+{
+  "created_at": "2026-11-23T21:43:15+08:00",
+  "files": [
+    {
+      "source": "calib.py",
+      "bundle_path": "calib.py",
+      "sha256": "c3e778767260d84fc428680d6c9b21202b6835c49f29dd76152dd48cd99ee2c6",
+      "bytes": 29207
+    },
+    {
+      "source": "depth.py",
+      "bundle_path": "depth.py",
+      "sha256": "44b366d03a0fd9421bb0d1a4da5f532b8c896f739c96096568cf07d5250bca64",
+      "bytes": 15070
+    },
+    {
+      "source": "raft_matcher.py",
+      "bundle_path": "raft_matcher.py",
+      "sha256": "9c159103a9aec89b315e5c4ef1b9aaa5103712e872af093be9c9d134ac71c5de",
+      "bytes": 3551
+    },
+    {
+      "source": "stereo_capture.py",
+      "bundle_path": "stereo_capture.py",
+      "sha256": "0d5b81d2e59a55b50e2949604e5aa732c220851dc332180d052993cd44d374eb",
+      "bytes": 6364
+    },
+    {
+      "source": "live_depth.sh",
+      "bundle_path": "live_depth.sh",
+      "sha256": "b6d0ac18367f34eb42ddb40b865395a7763c1a8cadd301e9d1b3fba73f58b5a5",
+      "bytes": 284
+    },
+    {
+      "source": "calibration_settings.yaml",
+      "bundle_path": "calibration_settings.yaml",
+      "sha256": "a1ca149b31bce082122af73d7b19d77dee52f8df7532fcbcafec44ffaefbabf2",
+      "bytes": 1275
+    },
+    {
+      "source": "requiements.txt",
+      "bundle_path": "requiements.txt",
+      "sha256": "0fa22437eee66eceb1ae7f9198aec4671d331ab65ae5b7aa7fc80053171ab2b0",
+      "bytes": 27
+    },
+    {
+      "source": "LICENSE",
+      "bundle_path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "source": "README.md",
+      "bundle_path": "docs/历史项目README.md",
+      "sha256": "53a9fe28b8cce3ba18711b08da50f4c2aa7b5e3ef29b3b557845140c76e2ca7d",
+      "bytes": 10327
+    },
+    {
+      "source": "先读_双目项目交接_2026-11-23.txt",
+      "bundle_path": "docs/历史交接及当前补充.txt",
+      "sha256": "ebe82d7f265005cf2e582a600e8d2071080e96b244d125e11d23b6217a9be936",
+      "bytes": 13347
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/camera_parameters/camera0_intrinsics.dat",
+      "bundle_path": "calibration_runs/run_qv_duiw4/camera_parameters/camera0_intrinsics.dat",
+      "sha256": "503449ac480a9f4814a4026f76c82b5a4023806acd98a44763f295c95d418e22",
+      "bytes": 223
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/camera_parameters/camera0_rot_trans.dat",
+      "bundle_path": "calibration_runs/run_qv_duiw4/camera_parameters/camera0_rot_trans.dat",
+      "sha256": "db0e20846e732ba26f0813e2d095395a8bd28834be2d6f38bbb51e18dc12bede",
+      "bytes": 60
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/camera_parameters/camera1_intrinsics.dat",
+      "bundle_path": "calibration_runs/run_qv_duiw4/camera_parameters/camera1_intrinsics.dat",
+      "sha256": "c05812927ac8312d0a21cb55729cf63686c3ccad1ff5f8eae831116779bcd887",
+      "bytes": 226
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/camera_parameters/camera1_rot_trans.dat",
+      "bundle_path": "calibration_runs/run_qv_duiw4/camera_parameters/camera1_rot_trans.dat",
+      "sha256": "f7977ed5ae7d860c9b7a73f773bf4fb7075c6cffad1f57b1c63314a0992ba52f",
+      "bytes": 256
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/camera_parameters/stereo_calibration.yaml",
+      "bundle_path": "calibration_runs/run_qv_duiw4/camera_parameters/stereo_calibration.yaml",
+      "sha256": "c2b01fa3c4f22d69ef2b9ad995f20af49a86d191fb71f4a1d7e5243b22f48114",
+      "bytes": 5031
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_dense_preview/depth.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_dense_preview/depth.png",
+      "sha256": "76eb61c84650510185c40c77b1d69dd1255e828c3b3555717bccfe14a48ec1d1",
+      "bytes": 67161
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_dense_preview/depth_m.npy",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_dense_preview/depth_m.npy",
+      "sha256": "86390d1767f46742871d4d4b0da2671317e570c1cf7b24994b9f20ceb50ff3c4",
+      "bytes": 518528
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_dense_preview/disparity.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_dense_preview/disparity.png",
+      "sha256": "b4bdb6f890b6b95cdbaea2f764fcd1e7e0e9f3de65c91a0d514ae6748c7b052d",
+      "bytes": 48251
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_dense_preview/rectified.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_dense_preview/rectified.png",
+      "sha256": "65819c94c3dedb1e8e9e486c0217a8a69bafee28753a37e9a5775c2e62bc6f42",
+      "bytes": 380443
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_dense_preview/results.txt",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_dense_preview/results.txt",
+      "sha256": "5fbd18e0714bf3e9b503063403d0f6c8f4b6415f8abf17b51d9ddbdbf169f090",
+      "bytes": 306
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_preview/depth.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_preview/depth.png",
+      "sha256": "e798e12442b19ec909d562faaff100fb70a22c7a5486d9e1a9402df868944482",
+      "bytes": 253347
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_preview/depth_m.npy",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_preview/depth_m.npy",
+      "sha256": "db99e935b0aad3a5e6de97764333c0c7719949d4c27df17b2ca037c1dc076606",
+      "bytes": 3686528
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_preview/disparity.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_preview/disparity.png",
+      "sha256": "ac343b48f1fd894ee92544babddd6c0c063433b504dbdbbf602152cfc041b50d",
+      "bytes": 213985
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_preview/rectified.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_preview/rectified.png",
+      "sha256": "9e5017220bc6445292cfbba959f3f4bfff4755b5facbd8034070957018e88442",
+      "bytes": 2076562
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_preview/results.txt",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_preview/results.txt",
+      "sha256": "7e3f6810d30f530f086568d0f966afe9d05669669e1a2fceea39b57c7d5f726d",
+      "bytes": 283
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_raft_preview/depth.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_raft_preview/depth.png",
+      "sha256": "6422a491c98c8de5a61f7e25144b6f5a3ed0ae5208a93b9f99567205abf873c8",
+      "bytes": 56716
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_raft_preview/depth_m.npy",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_raft_preview/depth_m.npy",
+      "sha256": "16b27a0cced9b4893cf9eeeb4e6689546e55f37517152d8130979813ed55d332",
+      "bytes": 518528
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_raft_preview/disparity.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_raft_preview/disparity.png",
+      "sha256": "979f4acfe2c884c289c2bad4d67a0f94d414fb57381ef7fbdd4b38b45d60e7c6",
+      "bytes": 49688
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_raft_preview/rectified.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_raft_preview/rectified.png",
+      "sha256": "af143ef0350d5dd5ba55669c5c0576c275ce1d15ae003d6b9e166b5ee20c3b13",
+      "bytes": 387435
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/depth_raft_preview/results.txt",
+      "bundle_path": "calibration_runs/run_qv_duiw4/depth_raft_preview/results.txt",
+      "sha256": "a058fcc31646b6f33c505b0eeca950a67c3d053d3ab53c03107b7a6df8ab67a9",
+      "bytes": 297
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_0.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_0.png",
+      "sha256": "d88613b7cfe5b5780381e73a64346c68146432f31875d688e85c7633b3c704bc",
+      "bytes": 1342550
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_1.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_1.png",
+      "sha256": "d0c35aeb0c9f06a6524959ad6b9172845fac3a34861136d11eb3d498940613c8",
+      "bytes": 1357790
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_10.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_10.png",
+      "sha256": "d6b8857a7aa0ec4e88708d0460da5833bd0643e01b84f95661d80c24af7d7593",
+      "bytes": 1064009
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_11.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_11.png",
+      "sha256": "faa1cfe5504548ff67f934ed7cbf16cae18be40951d1059f05b93af8ab46b434",
+      "bytes": 1050357
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_12.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_12.png",
+      "sha256": "3ff50c7fa1f42af39d056d374cf605591bc49cc7364cd2def7b534fd2371e1a7",
+      "bytes": 1185189
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_13.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_13.png",
+      "sha256": "2f1bb3e91f7ff6aa328b26771575e7dcab5b7fb3f73e460c8987394f137746e1",
+      "bytes": 1107639
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_14.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_14.png",
+      "sha256": "e5de097258def41adf24e84c533c57fff45007531913fe11c4daffba9d1b7d37",
+      "bytes": 1169001
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_15.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_15.png",
+      "sha256": "a0ee5102e52878075f76eabbc9e9f59ec18b4ceac0a02092cda3d9feedef8bd0",
+      "bytes": 1196524
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_2.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_2.png",
+      "sha256": "cb7dd758f0a962b6529f5605ba3efeea71388219c00a5d19461f57862e751ee8",
+      "bytes": 1271159
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_3.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_3.png",
+      "sha256": "f5bc063f64262eec0ec005a3ffe3c91d14405c8b36434adf823473df1ee074e1",
+      "bytes": 1332751
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_4.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_4.png",
+      "sha256": "f4c1cd8897026e020e3d135ae8e9bd57b480afe5c7b0e3eafb7ea098cad584fd",
+      "bytes": 1341476
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_5.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_5.png",
+      "sha256": "8ede03652c4ffe9c93f93d6ad7dec1d0ed84207ea7034a46c775bb1262a669b9",
+      "bytes": 1257125
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_6.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_6.png",
+      "sha256": "cfd87bb02ac23762f94abe170f7bb10b799107821c3ebb25feddee6ce2c5a94f",
+      "bytes": 1232870
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_7.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_7.png",
+      "sha256": "03e1fe9b2add69e9186ba58378a731b8bbbda4af7970832658506793b39bf2bf",
+      "bytes": 1257678
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_8.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_8.png",
+      "sha256": "78f07336834a9403381254441af6eabcfd4aaa24fca53e275cc7cdb44f4ac199",
+      "bytes": 1250243
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera0_9.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera0_9.png",
+      "sha256": "176fa010fc2138570db65ad98b48f8ebdbddcd9642214a83f56694e2e6006d20",
+      "bytes": 1274938
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_0.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_0.png",
+      "sha256": "34e0f7abfb75d3efe8dabad3a262d6c114636b579a9c460d3d4263f3fdbe31e6",
+      "bytes": 1054493
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_1.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_1.png",
+      "sha256": "cd7f9ee18f74a3d1848b6b167cbf2817ce90803507f1ed763abd3249e1fccc7a",
+      "bytes": 1171357
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_10.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_10.png",
+      "sha256": "3d5d8f7c608b42507e9b003c0d36256c0212f5d1f595ab785db75599e3cdfd69",
+      "bytes": 1209968
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_11.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_11.png",
+      "sha256": "1b5c9e5d0b24be946d3443cd3441a90cf683790c9a790d0147f9c4a96ff74d28",
+      "bytes": 1108840
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_12.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_12.png",
+      "sha256": "f0905e080f16bc67dacec4d678b3fdebe724095c018638e8929e121c8d8b1ad1",
+      "bytes": 1139607
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_13.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_13.png",
+      "sha256": "fc98125b083d106293d662d55d8dee57839630b7c8080c406c8202fda03dee97",
+      "bytes": 1368328
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_14.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_14.png",
+      "sha256": "8bdec9501f4fbfe520eb8acc2cf0b766a6c3b2388d546a321a73e6b3b7085f0d",
+      "bytes": 1323697
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_15.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_15.png",
+      "sha256": "6682e8f52e715e580ef38bcb3fe091a6f43bc39d696aa33ef599e063f15d6cb6",
+      "bytes": 1348380
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_2.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_2.png",
+      "sha256": "9642f5939b9667d7abd2fc8f1157c41a05baadf07319de660f0d37f629502d82",
+      "bytes": 1054729
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_3.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_3.png",
+      "sha256": "9dfdf4941539847f7b07ff23f0e47b7dcffffbe17268aecd40befd8eee4ddcc5",
+      "bytes": 1147061
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_4.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_4.png",
+      "sha256": "311f79a04af9ab3ade620b8ce64fb87359613293fea432fead21e0ed548e9da5",
+      "bytes": 1084506
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_5.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_5.png",
+      "sha256": "cf12ae7ec1d579419cf0c6bddae66346581ae06511866cd9c4e38d6c7fa19cdf",
+      "bytes": 1208628
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_6.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_6.png",
+      "sha256": "afa3cac261b2b3a981ac99d9f5602eda06028ac1d961c643710840ec4443ba8f",
+      "bytes": 1258913
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_7.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_7.png",
+      "sha256": "19ccaeadc1aeffeda694a6b89c2f2917fe37014b3766662874157fb7dc82ac7d",
+      "bytes": 1288929
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_8.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_8.png",
+      "sha256": "19508430e594fee6820a62369898b9d46d7cb2256d2c1bbec72ad8838d93cf11",
+      "bytes": 1256528
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames/camera1_9.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames/camera1_9.png",
+      "sha256": "5570ca791a004b4986c3a9f0eff5e7f7ac0acf61df5444ce853fc0bf25f735ba",
+      "bytes": 1212370
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_0.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_0.png",
+      "sha256": "f9035fbd30fceaf563c88138f0c5971795321b752fb1845472304331349ada3e",
+      "bytes": 1215645
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_1.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_1.png",
+      "sha256": "2546a7b64d2b5d048237e873a2b7d079ce13022871c546e06a893050f3d00891",
+      "bytes": 1198508
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_10.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_10.png",
+      "sha256": "c23aba7927307df43a9fabc24bf70f10f2869af3b6f593f17033f8020e4c5d8a",
+      "bytes": 1223503
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_11.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_11.png",
+      "sha256": "0cd7acb2ffc95247098319b5cf7d721956294c03c27d035d431484692cbf4419",
+      "bytes": 1156933
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_12.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_12.png",
+      "sha256": "9459f0db0f738ca90f8342cb1998001c92be5596234c1768fa00c9f0f21f29f6",
+      "bytes": 1123935
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_13.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_13.png",
+      "sha256": "0b3bf31d23f2738a4df377a66b3e1b28f782203277fdcf3186f528047f6a4ec1",
+      "bytes": 1144574
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_14.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_14.png",
+      "sha256": "2429b6b31ba3c65b928217ad6e2b1344cc722785047cae7096a6330dbd7cd92f",
+      "bytes": 1159772
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_15.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_15.png",
+      "sha256": "48a8c00720910960e5974d17ed163cf728fd2f78ac7952ec50fa00f1b7cffdd7",
+      "bytes": 1233773
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_16.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_16.png",
+      "sha256": "a7510d9cbf15435aec0c11e4c4b349aecadc4fcb0e52e19caaaeb60c8e493b2f",
+      "bytes": 1272772
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_17.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_17.png",
+      "sha256": "6a8c0504d2b0145b9a2724fe8f4484ff7534fcc395a5683b63e675ec5b4d6ad4",
+      "bytes": 1239271
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_18.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_18.png",
+      "sha256": "81196cbd7f900681af38d4da4cb8fcbcd92ea363739758205fb67f9fb5b9bbd8",
+      "bytes": 1296787
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_19.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_19.png",
+      "sha256": "1f17bf963958ec870cec6d3189273ec2f873847d5b4845eeb94a0c09a8d6f47f",
+      "bytes": 1256210
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_2.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_2.png",
+      "sha256": "4eb14fb1540be0311c4d1e74c93bb7363af0ea8b0e19a6635a1d4eb07e16ef40",
+      "bytes": 1084575
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_3.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_3.png",
+      "sha256": "9e6654e076aff959e285ec399e994d978580d63599a92651159a46d3856489b6",
+      "bytes": 1168328
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_4.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_4.png",
+      "sha256": "be2044f3464e644e8a27979ec3359d2e5d7e71d89b76ccc4318293593dd0036e",
+      "bytes": 1175253
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_5.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_5.png",
+      "sha256": "6c61d106c63c7611900cffa91469bb96f9a4bc920859599dc3f6dcead9bd16c5",
+      "bytes": 1302772
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_6.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_6.png",
+      "sha256": "5268e616030ac7b6acc1265e705794ac66c1cdfa57d19c2ed65b586fd9968d8c",
+      "bytes": 1326208
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_7.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_7.png",
+      "sha256": "eec6671f0325f94acc57d172a65669d1ec919f4a2febc964caebdcd5744b66b3",
+      "bytes": 1343749
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_8.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_8.png",
+      "sha256": "bf7c04c8ae9767267f36bbbcc1359537595f144bfcbe7b7399898627fec10db5",
+      "bytes": 1304366
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera0_9.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera0_9.png",
+      "sha256": "983ab0b600ed4d0e38d4d74e19e220c7dd66f176bbd37865111f7cb9ccc1667e",
+      "bytes": 1357192
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_0.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_0.png",
+      "sha256": "b0dd5f33c1668854680fc746653d004f7dfa7c379005b810c3a547a928ef970d",
+      "bytes": 1250300
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_1.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_1.png",
+      "sha256": "2d6bfcfc1374312c3f9ba0332982e26a90ef6a6a105b4d75f261a78add5a76e3",
+      "bytes": 1212329
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_10.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_10.png",
+      "sha256": "fee04922bae9ccf29cc82d489014a61c46a064050ff81f910923074d8f6b980b",
+      "bytes": 1222593
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_11.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_11.png",
+      "sha256": "81bafb386fbc1dd0dc78bb8f073fcdef57aabd94a1ad809a1ff94d9e0ddf7b8a",
+      "bytes": 1115487
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_12.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_12.png",
+      "sha256": "9ef32c2518f0aa1af7dafc0991701478e5fbf8e48ba7880703ab7efaa8aa723f",
+      "bytes": 1187420
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_13.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_13.png",
+      "sha256": "6b19652b19849dea23f00ccdc7bd5a498ec86523622c90478ee414b087768516",
+      "bytes": 1168000
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_14.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_14.png",
+      "sha256": "3a05116a7911d389e528ffd0c17d6ae79ef6edc9985e0ebf523424117836273b",
+      "bytes": 1189676
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_15.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_15.png",
+      "sha256": "09e5beac9eed55dab20f2245074f045f62e3e09c3c702864802ad2515cacdebc",
+      "bytes": 1266511
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_16.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_16.png",
+      "sha256": "23f2b779d8f8d3344a41e8cdd436aa091260ff0c4ede185e7cb532c5399fb9a2",
+      "bytes": 1222702
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_17.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_17.png",
+      "sha256": "933ce7a33afe91e762222cc205004d0279881bd4abe0e247c7d87a68a97ab9f5",
+      "bytes": 1183569
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_18.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_18.png",
+      "sha256": "d8bfd98474b054906ae25148e442c6c94b50296ee6bd1e8314b0e5fa6dbfb032",
+      "bytes": 1321879
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_19.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_19.png",
+      "sha256": "e065af0ab000a780780fa4cd876f23cb12722e14afa24e9e0e68252d16646d69",
+      "bytes": 1264477
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_2.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_2.png",
+      "sha256": "549228d6d30b91f0627e59893e7ab34aa1a828c3e590a03d2fe68c3478f21c0d",
+      "bytes": 1066332
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_3.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_3.png",
+      "sha256": "20af1cb908afbcd46ba87aba1c6f1f1b22e8db8dccbf86cb378e8e4a34dc5e54",
+      "bytes": 1212506
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_4.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_4.png",
+      "sha256": "ce929618e422b759941986c8f3dde9845f233ef1b85e6d4d86c5948198a7c4a0",
+      "bytes": 1230120
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_5.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_5.png",
+      "sha256": "33bdb95afb6ac367dc6ed440ae134810de809cd1739f420eaab63c62dfb7ed9d",
+      "bytes": 1378832
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_6.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_6.png",
+      "sha256": "11b036c10076beaf25f4a8d7d627b28ee2b58bdccf274e34fc03a427cdb73818",
+      "bytes": 1360461
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_7.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_7.png",
+      "sha256": "73c32e6d881b752df27dd1090a44526acd6215e662232939c2383c88f790cb47",
+      "bytes": 1371021
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_8.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_8.png",
+      "sha256": "78d353cfaef377447c4f8e6b9e9b129240bb675e60edce43bdf89a3b4739b157",
+      "bytes": 1354166
+    },
+    {
+      "source": "calibration_runs/run_qv_duiw4/frames_pair/camera1_9.png",
+      "bundle_path": "calibration_runs/run_qv_duiw4/frames_pair/camera1_9.png",
+      "sha256": "bba4febf7f91bffa1b20ed5905569edb30862821ed0944d6a73952b1740583f7",
+      "bytes": 1411571
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/alignment_report.json",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/alignment_report.json",
+      "sha256": "46aeddf02162128b7d62b9ff290086aca9e3e2be675ac01f95b32a862b42724e",
+      "bytes": 2064
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/calibration_settings.yaml",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/calibration_settings.yaml",
+      "sha256": "a1ca149b31bce082122af73d7b19d77dee52f8df7532fcbcafec44ffaefbabf2",
+      "bytes": 1275
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/camera0_0.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/camera0_0.png",
+      "sha256": "3bd479afaa550d4e8a9884901bb700b8c373ba0f0c9569eff0642cf4c187e85f",
+      "bytes": 552859
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/camera0_30.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/camera0_30.png",
+      "sha256": "a90336b7f17b33d43b6da643a63b8d72efb5f50975a61fefaea7caf92a7f6214",
+      "bytes": 565353
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/camera0_59.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/camera0_59.png",
+      "sha256": "49942d8d924f4fdbb5c631c683a7f634b33d064f5e6760a633112e1c76e8d4cc",
+      "bytes": 560890
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/camera1_0.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/camera1_0.png",
+      "sha256": "2af21a6e85cbb5c7c249c5bdf9cb28f2a81bb30b06a144631a7d3de79fd7e63f",
+      "bytes": 837912
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/camera1_30.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/camera1_30.png",
+      "sha256": "f68e5dc79c982928f7bbc911a73355039f26d6c0c5e88103ed2b18254e7cb9e7",
+      "bytes": 838791
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/camera1_59.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/camera1_59.png",
+      "sha256": "df43294543f1e9f4e744842ca2fb557f9eac89435e1266634dfbedba981af62a",
+      "bytes": 836647
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/capture_check.py",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/capture_check.py",
+      "sha256": "c137f958876099319a88abbfd200be5b40d2d1c6ce5b25655226ce783dd9d0ff",
+      "bytes": 1937
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/capture_report.json",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/capture_report.json",
+      "sha256": "a5eb9946965b054d86a4e1456e5575395a6051057a321edd1aae012126f36b83",
+      "bytes": 7800
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/check_alignment.py",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/check_alignment.py",
+      "sha256": "9fde5499339434196fc6ba8f756f709063c4a03790d310a0fcccd16dbdd4ff77",
+      "bytes": 3241
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/current_pair0_feature_matches.jpg",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/current_pair0_feature_matches.jpg",
+      "sha256": "209547a4ef809f22c04068267d03e1e1470bf5b4b0fd936d7157af6f7053742d",
+      "bytes": 105785
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/current_pair30_feature_matches.jpg",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/current_pair30_feature_matches.jpg",
+      "sha256": "5ea9c26df51271d20921452902e367137481894d8c2c6309d7f8ce18af78a058",
+      "bytes": 106760
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/current_pair59_feature_matches.jpg",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/current_pair59_feature_matches.jpg",
+      "sha256": "0eafafcdb84a02170530d27539698c27cec3f3aee355eb96b4b3adb8744bb506",
+      "bytes": 106730
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/depth.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/depth.png",
+      "sha256": "ead64f3e93af05c3a73bd2f357ceec493c92a7e3db22c5744b819f160d0deab3",
+      "bytes": 34705
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/depth_m.npy",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/depth_m.npy",
+      "sha256": "70d4961ccd12470254e445dd3d5a9e79708e58ff33ea1595c4ddf119564a0393",
+      "bytes": 518528
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/disparity.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/disparity.png",
+      "sha256": "d2a71436e7df14fc237a5cd90ff8991347cda7784268de58f59b380c636f33ea",
+      "bytes": 55029
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/rectified.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/rectified.png",
+      "sha256": "f1f2e270b8c8af73c6b09a50e16d85287624fb42960699f324ca47669dcf959b",
+      "bytes": 234413
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/results.txt",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_raft_pair30/results.txt",
+      "sha256": "1eeae408e359035e4a50f1ac17531968e0b2f870bb118236c2cdaf9594e7d362",
+      "bytes": 298
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/depth.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/depth.png",
+      "sha256": "50791a6b02c17f59c0c9c44dcd0bf3fa61d75212365f517b67a7ee65c41b3049",
+      "bytes": 50072
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/depth_m.npy",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/depth_m.npy",
+      "sha256": "efec1c7783b9756f80a4aaade1c0d444ee8ed5898dac3a315fc4d46dcf3d56b3",
+      "bytes": 518528
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/disparity.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/disparity.png",
+      "sha256": "97f2e47bf2e215f5604d3ef307c9cca2773a52ce0d923f382d26979b106824c7",
+      "bytes": 57858
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/rectified.png",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/rectified.png",
+      "sha256": "f773df58e58491221b52f1ac6c368126bd88e1d4b689b6bd6f86f8dfc5589696",
+      "bytes": 234467
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/results.txt",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/depth_sgbm_pair30/results.txt",
+      "sha256": "d423875db3d2856a14386508d2b036621a94e5b956c450da743374dadb91a168",
+      "bytes": 325
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/old_pair0_feature_matches.jpg",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/old_pair0_feature_matches.jpg",
+      "sha256": "19bb9d51ccfda0b18e63f3312e94b08129af2bc15dc672a7fca7c84655ba4562",
+      "bytes": 170578
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/raw_pair.jpg",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/raw_pair.jpg",
+      "sha256": "a2d84d5ac41f04b896cfc6bf0094ad6cd2c3e7344b03dfd2a56c01cf38323602",
+      "bytes": 85194
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/rectified_pair.jpg",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/rectified_pair.jpg",
+      "sha256": "615e211af8eac1e97d10ce3e12ee366979f4fd3d0762b96e3a3c8366ff0722a9",
+      "bytes": 104684
+    },
+    {
+      "source": "diagnostics/basic_check_20261123_213019/现场排查对照.jpg",
+      "bundle_path": "diagnostics/basic_check_20261123_213019/现场排查对照.jpg",
+      "sha256": "1c992ae4b1088c6f8c1b49434b0043b8344b25a6802016050224dad4f9884cc9",
+      "bytes": 307912
+    },
+    {
+      "source": "demo/build_demo.py",
+      "bundle_path": "demo/build_demo.py",
+      "sha256": "b70201a930574a3aaf9bb22ab45c093d2e5e08a8c269fb3d10c4a66ea5098c7d",
+      "bytes": 16710
+    },
+    {
+      "source": "demo/erp_pipeline.py",
+      "bundle_path": "demo/erp_pipeline.py",
+      "sha256": "a171d765984fa4750d4a62e47b83e2751182c02243e007f1127ec7100b1d7fb4",
+      "bytes": 5369
+    },
+    {
+      "source": "demo/stereo_erp_demo.html",
+      "bundle_path": "demo/stereo_erp_demo.html",
+      "sha256": "db81e47d698b2c16567fb5bdde572dce1d0ec3626868aa940bffe338a1e7459a",
+      "bytes": 1592304
+    },
+    {
+      "source": "demo/template.html",
+      "bundle_path": "demo/template.html",
+      "sha256": "3342227c11f1a9801eb2fcc4408e0e89bc25bb850a7e64812139376c929c5ca5",
+      "bytes": 55547
+    },
+    {
+      "source": "LICENSE",
+      "bundle_path": "docs/RAFT-Stereo-LICENSE.txt",
+      "sha256": "f134ad9e8937e5b9571867acea371a53d1f3d4ff6babdbcddd8f6e554ad467aa",
+      "bytes": 1088
+    }
+  ]
+}

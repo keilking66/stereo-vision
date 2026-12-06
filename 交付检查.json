@@ -1,0 +1,16 @@
+{
+  "syntax_check": "all bundled Python parsed and launch shell bash -n passed",
+  "offline_reproduction": "SGBM pair30 from packaged files, depth_m.npy byte-value equal including NaNs to supplied result",
+  "calibration_images": 32,
+  "stereo_pair_images": 40,
+  "calibration_pairs": 20,
+  "broken_root_doc_links": [],
+  "obvious_secret_patterns_detected": [],
+  "not_verified": [
+    "independent machine installation",
+    "new calibration",
+    "real distance accuracy",
+    "long-duration live streaming",
+    "demo ERP pipeline"
+  ]
+}

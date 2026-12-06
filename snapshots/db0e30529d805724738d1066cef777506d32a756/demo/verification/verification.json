@@ -1,0 +1,148 @@
+{
+  "synthetic_geometry_max_abs_cm": [
+    1.5347723092418164e-11,
+    1.6825651982799172e-11
+  ],
+  "reference_method": "independent least squares intersection of camera rays",
+  "probe_expectations": [
+    {
+      "pair": 0,
+      "u": 104,
+      "v": 172,
+      "range_m": 0.23158673025321838,
+      "valid": true
+    },
+    {
+      "pair": 7,
+      "u": 181,
+      "v": 163,
+      "range_m": 0.34145505836016077,
+      "valid": true
+    },
+    {
+      "pair": 13,
+      "u": 108,
+      "v": 197,
+      "range_m": 0.16686095850763816,
+      "valid": false
+    },
+    {
+      "pair": 19,
+      "u": 245,
+      "v": 152,
+      "range_m": 0.3150087106429372,
+      "valid": true
+    }
+  ],
+  "browser_tests": [
+    {
+      "passed": [
+        "four photo pairs",
+        "pair 0 range agrees with independent ray intersection",
+        "pair 0 finite readout",
+        "pair 0 images decoded",
+        "pair 7 range agrees with independent ray intersection",
+        "pair 7 finite readout",
+        "pair 7 images decoded",
+        "invalid match has no fabricated depth",
+        "pair 13 finite readout",
+        "pair 13 images decoded",
+        "pair 19 range agrees with independent ray intersection",
+        "pair 19 finite readout",
+        "pair 19 images decoded",
+        "raw view toggle",
+        "ERP view toggle",
+        "ERP pointer finite angles",
+        "disparity display",
+        "range display",
+        "range slider",
+        "point cloud front",
+        "point cloud top",
+        "point cloud side",
+        "rapid switching settles on requested pair",
+        "rapid switch readout stays consistent",
+        "no page horizontal overflow",
+        "no runtime errors"
+      ],
+      "errors": [],
+      "viewport": [
+        1280,
+        757
+      ],
+      "profile": "desktop"
+    },
+    {
+      "passed": [
+        "four photo pairs",
+        "pair 0 range agrees with independent ray intersection",
+        "pair 0 finite readout",
+        "pair 0 images decoded",
+        "pair 7 range agrees with independent ray intersection",
+        "pair 7 finite readout",
+        "pair 7 images decoded",
+        "invalid match has no fabricated depth",
+        "pair 13 finite readout",
+        "pair 13 images decoded",
+        "pair 19 range agrees with independent ray intersection",
+        "pair 19 finite readout",
+        "pair 19 images decoded",
+        "raw view toggle",
+        "ERP view toggle",
+        "ERP pointer finite angles",
+        "disparity display",
+        "range display",
+        "range slider",
+        "point cloud front",
+        "point cloud top",
+        "point cloud side",
+        "rapid switching settles on requested pair",
+        "rapid switch readout stays consistent",
+        "no page horizontal overflow",
+        "no runtime errors"
+      ],
+      "errors": [],
+      "viewport": [
+        500,
+        757
+      ],
+      "profile": "mobile"
+    },
+    {
+      "passed": [
+        "four photo pairs",
+        "pair 0 range agrees with independent ray intersection",
+        "pair 0 finite readout",
+        "pair 0 images decoded",
+        "pair 7 range agrees with independent ray intersection",
+        "pair 7 finite readout",
+        "pair 7 images decoded",
+        "invalid match has no fabricated depth",
+        "pair 13 finite readout",
+        "pair 13 images decoded",
+        "pair 19 range agrees with independent ray intersection",
+        "pair 19 finite readout",
+        "pair 19 images decoded",
+        "raw view toggle",
+        "ERP view toggle",
+        "ERP pointer finite angles",
+        "disparity display",
+        "range display",
+        "range slider",
+        "point cloud front",
+        "point cloud top",
+        "point cloud side",
+        "rapid switching settles on requested pair",
+        "rapid switch readout stays consistent",
+        "no page horizontal overflow",
+        "no runtime errors"
+      ],
+      "errors": [],
+      "viewport": [
+        1280,
+        757
+      ],
+      "profile": "dark"
+    }
+  ],
+  "limit": "Geometry and UI checked; fitted historical images are not independent metric accuracy validation."
+}

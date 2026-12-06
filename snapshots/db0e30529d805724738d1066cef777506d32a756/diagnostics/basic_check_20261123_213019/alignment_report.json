@@ -1,0 +1,74 @@
+{
+  "method": "SIFT mutual ratio 0.7 + unconstrained fundamental matrix RANSAC 1.5 px, rectified 1280x720. No vertical alignment prefilter.",
+  "limitation": "Natural feature correspondence check only. Current samples may contain motion. Not calibration board validation or metric distance ground truth.",
+  "results": [
+    {
+      "sample": "old_pair0",
+      "features": [
+        4000,
+        4000
+      ],
+      "mutual_ratio_matches": 577,
+      "geometric_inliers": 489,
+      "median_signed_dx_px": -14.173583984375,
+      "median_signed_dy_px": 0.01348876953125,
+      "median_abs_dy_px": 0.85284423828125,
+      "p95_abs_dy_px": 2.645626831054686,
+      "mean_gray": [
+        110.02078450520834,
+        110.65041666666667
+      ]
+    },
+    {
+      "sample": "current_pair0",
+      "features": [
+        823,
+        1745
+      ],
+      "mutual_ratio_matches": 62,
+      "geometric_inliers": 55,
+      "median_signed_dx_px": -12.589523315429688,
+      "median_signed_dy_px": -8.58807373046875,
+      "median_abs_dy_px": 8.58807373046875,
+      "p95_abs_dy_px": 11.677108764648438,
+      "mean_gray": [
+        18.192794053819444,
+        31.577055121527778
+      ]
+    },
+    {
+      "sample": "current_pair30",
+      "features": [
+        820,
+        1711
+      ],
+      "mutual_ratio_matches": 80,
+      "geometric_inliers": 65,
+      "median_signed_dx_px": -11.919364929199219,
+      "median_signed_dy_px": -8.500152587890625,
+      "median_abs_dy_px": 8.500152587890625,
+      "p95_abs_dy_px": 12.192092895507812,
+      "mean_gray": [
+        22.463807508680556,
+        32.57575086805556
+      ]
+    },
+    {
+      "sample": "current_pair59",
+      "features": [
+        845,
+        1755
+      ],
+      "mutual_ratio_matches": 86,
+      "geometric_inliers": 78,
+      "median_signed_dx_px": -11.653424263000488,
+      "median_signed_dy_px": -8.224945068359375,
+      "median_abs_dy_px": 8.224945068359375,
+      "p95_abs_dy_px": 11.908453369140624,
+      "mean_gray": [
+        22.339976128472223,
+        32.218356119791665
+      ]
+    }
+  ]
+}

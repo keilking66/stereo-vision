@@ -1,0 +1,874 @@
+<title>双目 ERP 深度流程</title>
+<style>
+/* 版式：单栏阅读流，三步各占一节；每节先放可操作的图，再放数字。顶部吸附一条换图栏。 */
+:root {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --sunken: #e3e8ef;
+  --ink: #111a2b;
+  --ink-2: #485469;
+  --ink-3: #738096;
+  --line: #d3dae4;
+  --accent: #1d3f94;
+  --accent-soft: #e2e9fb;
+  --cam0: #2a78d6;
+  --cam1: #eb6834;
+  --photo-mark: #ffe24a;
+  --font-display: "Space Grotesk", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --font-body: Inter, "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d121a; --surface: #161d29; --sunken: #0a0e15; --ink: #e8edf6; --ink-2: #aab5c8; --ink-3: #7c889d;
+    --line: #2a3446; --accent: #9db8ff; --accent-soft: #1f2c4b; --cam0: #3987e5; --cam1: #d95926;
+    --photo-mark: #ffe24a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d121a; --surface: #161d29; --sunken: #0a0e15; --ink: #e8edf6; --ink-2: #aab5c8; --ink-3: #7c889d;
+  --line: #2a3446; --accent: #9db8ff; --accent-soft: #1f2c4b; --cam0: #3987e5; --cam1: #d95926;
+  --photo-mark: #ffe24a; color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.7 var(--font-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+
+.page {
+  max-width: 1120px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.25; }
+h1 { font-size: clamp(26px, 4.2vw, 38px); letter-spacing: -0.01em; }
+h2 { font-size: 22px; }
+h3 { font-size: 15px; }
+p { margin: 0; }
+.eyebrow { font: 500 12px/1.4 var(--font-mono); color: var(--ink-3); letter-spacing: 0.04em; }
+.lede { max-width: 42em; color: var(--ink-2); }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+.sw0 { background: var(--cam0); } .sw1 { background: var(--cam1); }
+
+.intro { display: flex; flex-direction: column; gap: 12px; }
+.pipeline { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.pipeline li { padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); min-width: 0; }
+.pipeline li:first-child { border-left: 0; }
+.pipeline .step { font: 500 12px/1.4 var(--font-mono); color: var(--ink-3); }
+.pipeline .big { font: 500 22px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
+.pipeline .big small { font-size: 13px; color: var(--ink-2); margin-left: 3px; }
+.pipeline .what { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.bar .label { font-size: 13px; color: var(--ink-2); }
+.pairs { display: flex; gap: 8px; }
+.pairs button { padding: 0; border: 2px solid transparent; border-radius: 7px; background: none; cursor: pointer; position: relative; overflow: hidden; line-height: 0; }
+.pairs button img { width: 76px; height: 43px; object-fit: cover; border-radius: 4px; }
+.pairs button span { position: absolute; left: 4px; bottom: 4px; font: 500 11px/1 var(--font-mono); color: #fff; background: rgba(8, 12, 20, 0.72); padding: 3px 5px; border-radius: 3px; }
+.pairs button[aria-pressed="true"] { border-color: var(--accent); }
+.bar nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.bar nav a { font-size: 13px; color: var(--ink-2); text-decoration: none; padding: 5px 10px; border-radius: 6px; }
+.bar nav a:hover { background: var(--accent-soft); color: var(--accent); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 84px; }
+.head { display: flex; flex-direction: column; gap: 6px; }
+.head h2 .n { font-family: var(--font-mono); font-weight: 500; color: var(--accent); margin-right: 10px; }
+.head p { max-width: 46em; color: var(--ink-2); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; color: var(--ink-2); font: 500 13px/1 var(--font-body); padding: 8px 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+.range { display: inline-flex; align-items: center; gap: 8px; }
+.range input { accent-color: var(--accent); width: 150px; max-width: 40vw; }
+
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+figcaption { font-size: 13px; color: var(--ink-2); }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--sunken); border-radius: 8px; overflow: hidden; }
+.stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage canvas { cursor: crosshair; touch-action: pan-y; }
+.readout { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 13.5px; color: var(--ink-2); }
+.readout b { color: var(--ink); font-weight: 600; }
+
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; align-items: start; }
+.block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.block > p, .note { font-size: 13.5px; color: var(--ink-2); max-width: 44em; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; color: var(--ink-2); font-weight: 400; }
+thead th { font: 500 12px/1.4 var(--font-body); color: var(--ink-2); }
+td.num { font-size: 12.5px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px 20px; margin: 0; }
+.facts div { display: flex; flex-direction: column; min-width: 0; }
+.facts dt { font-size: 12.5px; color: var(--ink-2); }
+.facts dd { margin: 0; font: 500 18px/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+.facts dd small { font-size: 12px; color: var(--ink-2); margin-left: 3px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font: 11.5px var(--font-body); fill: var(--ink-2); }
+.chart .axis { stroke: var(--line); stroke-width: 1; fill: none; }
+.steps { margin: 0; padding-left: 1.3em; font-size: 13.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+.steps code, .calc code { font: 12.5px var(--font-mono); color: var(--ink); background: none; }
+
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 14px; font-size: 13.5px; align-items: baseline; }
+.calc dt { color: var(--ink-2); }
+.calc dd { margin: 0; font: 13px/1.6 var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.calc dd.key { font-size: 17px; font-weight: 500; color: var(--accent); }
+.legend { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-2); flex-wrap: wrap; }
+.legend .ramp { width: 180px; max-width: 45vw; height: 10px; border-radius: 3px; }
+.legend .chip { width: 12px; height: 10px; border-radius: 2px; background: var(--sunken); border: 1px solid var(--line); display: inline-block; margin-right: 4px; }
+.cloud { position: relative; background: var(--sunken); border-radius: 8px; overflow: hidden; }
+.cloud canvas { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
+.cloud canvas:active { cursor: grabbing; }
+.diagram svg { display: block; width: 100%; max-width: 380px; height: auto; }
+.diagram text { font: 12px var(--font-body); fill: var(--ink-2); }
+.limits { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.limits ul { margin: 0; padding-left: 1.2em; color: var(--ink-2); font-size: 13.5px; max-width: 50em; display: flex; flex-direction: column; gap: 3px; }
+.limits pre { margin: 0; font: 12.5px/1.6 var(--font-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; overflow-x: auto; }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.5; padding: 6px 9px; border-radius: 6px; max-width: 240px; }
+
+@media (max-width: 760px) {
+  .duo, .cols { grid-template-columns: minmax(0, 1fr); }
+  .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipeline li:nth-child(3) { border-left: 0; }
+  .pipeline li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .pairs button img { width: 60px; height: 34px; }
+  .bar nav { margin-left: 0; }
+  section { scroll-margin-top: 130px; }
+}
+</style>
+
+<div class="page">
+  <header class="intro">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1>从两张照片到一张深度图</h1>
+    <p class="lede">两台并排的 USB 摄像头各拍一张照片。先用标定得到镜头和相机位置的参数，再把两张图矫正成对应点在同一行的 ERP 图（等距柱状投影，行列都是角度），然后让匹配模型算出视差，最后用三角关系换成距离。本页使用旧支架拍摄的真实照片和离线推理结果，图上可以移动鼠标查看。它用于演示流程，不代表新支架已标定或当前实时相机已验收。</p>
+    <ol class="pipeline" id="pipeline"></ol>
+  </header>
+
+  <div class="bar">
+    <span class="label">换一对照片</span>
+    <div class="pairs" id="pairs"></div>
+    <nav aria-label="步骤">
+      <a href="#calib">1 标定</a><a href="#erp">2 ERP 矫正</a><a href="#depth">3 视差与深度</a>
+    </nav>
+  </div>
+
+  <section id="calib">
+    <div class="head">
+      <h2><span class="n">1</span>双目标定</h2>
+      <p>对着黑点板拍多对照片，程序在每张图里找出 42 个圆心。板上圆心的真实间距已知，由此反推每台相机的内参（焦距、主点、镜头畸变）和两台相机之间的相对位置。用的是 OpenCV 的 calibrateCamera 与 stereoCalibrate。</p>
+    </div>
+    <div class="tools">
+      <label class="check"><input type="checkbox" id="show-dots" checked>标出检测到的圆心</label>
+      <span id="dots-note"></span>
+    </div>
+    <div class="duo">
+      <figure><div class="stage"><img id="c-img0" alt="相机 0 原图"><canvas id="c-ov0"></canvas></div><figcaption><span class="sw sw0"></span>相机 0 原图（深度参考视角；物理左右待实物确认）</figcaption></figure>
+      <figure><div class="stage"><img id="c-img1" alt="相机 1 原图"><canvas id="c-ov1"></canvas></div><figcaption><span class="sw sw1"></span>相机 1 原图（用于匹配的另一视角）</figcaption></figure>
+    </div>
+    <dl class="facts" id="stereo-facts"></dl>
+    <div class="cols">
+      <div class="block">
+        <h3>标定得到的内参</h3>
+        <div class="scroll"><table id="intrinsics"></table></div>
+        <p>焦距和主点的单位是像素。畸变需要结合全部系数评估，不能只看 k1。</p>
+      </div>
+      <div class="block">
+        <h3>每张标定照片的重投影误差</h3>
+        <div class="chart" id="chart-reproj"></div>
+        <p>重投影误差：把板上的圆心按求出的参数投回图像，与实际检测位置的平均距离。每个点是一张照片。</p>
+      </div>
+      <div class="block">
+        <h3>20 对照片里标定板的位置（俯视）</h3>
+        <div class="chart" id="chart-boards"></div>
+        <p>每条短线是一对照片里的标定板，蓝色为当前选中的一对。板都放在 15～45 cm 的近处，远处没有标定数据覆盖。</p>
+      </div>
+      <div class="block">
+        <h3>这一步交给下一步的东西</h3>
+        <ol class="steps">
+          <li>两台相机各自的内参矩阵 K 和 5 个畸变系数</li>
+          <li>相机 0 到相机 1 的旋转 R 和平移 T，T 的长度就是基线</li>
+          <li>stereoRectify 由 R、T 算出的两个矫正旋转，让两台相机的 x 轴都对准基线</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="erp">
+    <div class="head">
+      <h2><span class="n">2</span>ERP 矫正</h2>
+      <p>ERP 图不再用平面坐标，而是用两个角度给像素编号：行号对应 α，是视线所在平面绕基线转过的角度；列号对应 β，是视线偏离垂直于基线平面的角度。同一个空间点和两台相机的光心在同一个平面里，理想标定下它在两张图中的 α 相同，落在同一行；实际对齐误差见下方自检。匹配时只需要沿着行找。</p>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="显示哪种图">
+        <button type="button" id="mode-raw" aria-pressed="false">原图</button>
+        <button type="button" id="mode-erp" aria-pressed="true">ERP 矫正后</button>
+      </div>
+      <label class="check"><input type="checkbox" id="show-grid" checked>角度网格（每 10°）</label>
+      <span>在图上移动鼠标，黄线是同一个 α 在两张图里的位置。</span>
+    </div>
+    <div class="duo">
+      <figure><div class="stage"><img id="e-img0" alt="相机 0"><canvas id="e-ov0"></canvas></div><figcaption><span class="sw sw0"></span>相机 0</figcaption></figure>
+      <figure><div class="stage"><img id="e-img1" alt="相机 1"><canvas id="e-ov1"></canvas></div><figcaption><span class="sw sw1"></span>相机 1</figcaption></figure>
+    </div>
+    <div class="readout" id="erp-readout"></div>
+    <dl class="facts" id="erp-facts"></dl>
+    <div class="cols">
+      <div class="block">
+        <h3>一个 ERP 像素怎样找到原图里的颜色</h3>
+        <ol class="steps">
+          <li>列号 u、行号 v 换成角度：<code>β = (u − u₀)·Δ + β₀</code>，<code>α = (v − v₀)·Δ + α₀</code></li>
+          <li>角度换成一条视线：<code>(sin β, cos β·sin α, cos β·cos α)</code></li>
+          <li>乘矫正旋转的转置，回到这台相机自己的坐标系</li>
+          <li>加上镜头畸变，再乘内参 K，得到原图里的像素位置，取那里的颜色</li>
+        </ol>
+        <p>本页的黄线和网格就是浏览器按这四步现算的，切到“原图”可以看到它们在原图里是弯的。</p>
+      </div>
+      <div class="block">
+        <h3>和常见的针孔矫正相比</h3>
+        <p id="erp-compare"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="depth">
+    <div class="head">
+      <h2><span class="n">3</span>视差推理，再转成深度</h2>
+      <p>RAFT-Stereo（开源的双目匹配模型）在缩小到 480×270 的 ERP 图上，为相机 0 的每个像素找出它在相机 1 同一行上的位置。两者列号之差叫视差，越近的物体视差越大。正反方向各算一次，两次结果相差超过 1.5 像素的点判为无效。</p>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="右图显示内容">
+        <button type="button" id="map-disp" aria-pressed="false">视差</button>
+        <button type="button" id="map-depth" aria-pressed="true">距离 r</button>
+      </div>
+      <label class="range">色标与点云的最远距离<input type="range" id="far" min="0.5" max="8" step="0.1" value="3"><span class="num" id="far-value"></span></label>
+    </div>
+    <div class="duo">
+      <figure><div class="stage"><img id="d-img" alt="相机 0 的 ERP 图"><canvas id="d-ov"></canvas></div><figcaption><span class="sw sw0"></span>相机 0 的 ERP 图。移动鼠标选一个像素</figcaption></figure>
+      <figure><div class="stage"><canvas id="d-map"></canvas><canvas id="d-map-ov"></canvas></div>
+        <figcaption class="legend"><span id="legend-lo"></span><span class="ramp" id="ramp"></span><span id="legend-hi"></span><span><span class="chip"></span>无效（没通过一致性检查或在画面外）</span></figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="block">
+        <h3>选中像素的换算过程</h3>
+        <dl class="calc" id="calc"></dl>
+      </div>
+      <div class="block diagram">
+        <h3>为什么这样算</h3>
+        <div id="diagram"></div>
+        <p>在同一行里，两台相机看同一个点 P 的视线方向分别是 β₀ 和 β₁，两条视线的夹角 δ 就是视差乘以每像素的角度。相机 0、相机 1 和 P 构成三角形，已知一条边（基线 B）和两个角，用正弦定理得到 P 到相机 0 的距离 r。</p>
+      </div>
+    </div>
+    <div class="block">
+      <h3>把每个有效像素都换算出来的三维点云</h3>
+      <div class="tools">
+        <span>左右拖动旋转，上下拖动俯仰。</span>
+        <div class="seg" role="group" aria-label="视角">
+          <button type="button" id="view-front" aria-pressed="false">相机视角</button>
+          <button type="button" id="view-side" aria-pressed="true">斜侧</button>
+          <button type="button" id="view-top" aria-pressed="false">俯视</button>
+        </div>
+        <span id="cloud-count"></span>
+      </div>
+      <div class="cloud"><canvas id="cloud" width="1000" height="520"></canvas></div>
+      <p class="note">蓝点和橙点是相机 0 和相机 1 的位置。点云只包含当前视角可见的有效点，不是完整物体模型；远处对视差误差更敏感。</p>
+    </div>
+    <div class="block">
+      <h3>用标定板做的自检</h3>
+      <ul class="steps" id="checks" style="list-style: disc;"></ul>
+    </div>
+  </section>
+
+  <footer class="limits">
+    <h3>这份演示能说明和不能说明的</h3>
+    <ul id="limits"></ul>
+    <pre id="repro"></pre>
+  </footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script id="demo-data" type="application/json">__DEMO_DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('demo-data').textContent);
+  const $ = (id) => document.getElementById(id);
+  const [W, H] = D.image_size;
+  const G = D.grid, M = D.match_grid, C1X = D.stereo.camera1_x_cm, B = D.stereo.baseline_cm;
+  const DEG = 180 / Math.PI;
+  const fmt = (value, digits = 2) => Number(value).toFixed(digits);
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const state = { pair: 0, mode: 'erp', grid: true, dots: true, map: 'depth', far: 3, hover: null, probe: null,
+                  yaw: -0.55, pitch: 0.22, view: 'side' };
+  const cache = new Map();
+
+  // ---------- 相机模型：与 demo/erp_pipeline.py 相同的公式 ----------
+  const rayFromAngles = (beta, alpha) => [Math.sin(beta), Math.cos(beta) * Math.sin(alpha), Math.cos(beta) * Math.cos(alpha)];
+  const anglesFromRay = (r) => [Math.atan2(r[0], Math.hypot(r[1], r[2])), Math.atan2(r[1], r[2])];
+  const erpAngles = (g, u, v) => [(u - g.cu) * g.step + g.beta_c, (v - g.cv) * g.step + g.alpha_c];
+  const erpPixel = (g, beta, alpha) => [(beta - g.beta_c) / g.step + g.cu, (alpha - g.alpha_c) / g.step + g.cv];
+
+  function rayToRaw(cam, ray) {
+    const R = cam.rectify;
+    const X = R[0][0] * ray[0] + R[1][0] * ray[1] + R[2][0] * ray[2];
+    const Y = R[0][1] * ray[0] + R[1][1] * ray[1] + R[2][1] * ray[2];
+    const Z = R[0][2] * ray[0] + R[1][2] * ray[1] + R[2][2] * ray[2];
+    if (Z <= 1e-6) return null;
+    const x = X / Z, y = Y / Z, r2 = x * x + y * y;
+    if (r2 >= cam.r_limit * cam.r_limit) return null;
+    const [k1, k2, p1, p2, k3] = cam.dist;
+    const radial = 1 + k1 * r2 + k2 * r2 * r2 + k3 * r2 * r2 * r2;
+    const xd = x * radial + 2 * p1 * x * y + p2 * (r2 + 2 * x * x);
+    const yd = y * radial + p1 * (r2 + 2 * y * y) + 2 * p2 * x * y;
+    return [cam.K[0][0] * xd + cam.K[0][2], cam.K[1][1] * yd + cam.K[1][2]];
+  }
+
+  function rawToAngles(cam, px, py) {
+    const [k1, k2, p1, p2, k3] = cam.dist;
+    const x0 = (px - cam.K[0][2]) / cam.K[0][0], y0 = (py - cam.K[1][2]) / cam.K[1][1];
+    let x = x0, y = y0;
+    for (let i = 0; i < 30; i++) {   // 去畸变没有解析解，反复代入逼近
+      const r2 = x * x + y * y, radial = 1 + k1 * r2 + k2 * r2 * r2 + k3 * r2 * r2 * r2;
+      x = (x0 - (2 * p1 * x * y + p2 * (r2 + 2 * x * x))) / radial;
+      y = (y0 - (p1 * (r2 + 2 * y * y) + 2 * p2 * x * y)) / radial;
+    }
+    const R = cam.rectify;
+    return anglesFromRay([R[0][0] * x + R[0][1] * y + R[0][2], R[1][0] * x + R[1][1] * y + R[1][2], R[2][0] * x + R[2][1] * y + R[2][2]]);
+  }
+
+  // 角度视差 → 距离。d 为匹配分辨率下的有符号视差（相机 0 列号减相机 1 列号）。
+  function triangulate(u, v, d) {
+    const [beta0, alpha] = erpAngles(M, u, v);
+    const delta = -d * M.step, beta1 = beta0 + delta;
+    const range = -C1X * Math.cos(beta1) / Math.sin(delta);     // 厘米
+    return { beta0, beta1, alpha, delta, range, z: range * Math.cos(beta0) * Math.cos(alpha) };
+  }
+
+  // ---------- 每对照片的数据 ----------
+  function loadImage(src) {
+    return new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = reject; image.src = src; });
+  }
+
+  async function pairData(index) {
+    if (cache.has(index)) return cache.get(index);
+    const pair = D.pairs[index];
+    const [dispImage, colorImage] = await Promise.all([loadImage(pair.disparity), loadImage(pair.erp[0])]);
+    const canvas = document.createElement('canvas');
+    canvas.width = M.width; canvas.height = M.height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(dispImage, 0, 0);
+    const coded = ctx.getImageData(0, 0, M.width, M.height).data;
+    ctx.drawImage(colorImage, 0, 0, M.width, M.height);
+    const color = ctx.getImageData(0, 0, M.width, M.height).data;
+    const n = M.width * M.height, sign = Math.sign(C1X);
+    const disp = new Float32Array(n), status = new Uint8Array(n), range = new Float32Array(n), xyz = new Float32Array(n * 3);
+    const magnitudes = [];
+    for (let i = 0; i < n; i++) {
+      status[i] = coded[i * 4 + 2] > 200 ? 2 : coded[i * 4 + 2] > 60 ? 1 : 0;
+      const magnitude = (coded[i * 4] * 256 + coded[i * 4 + 1]) / D.disparity_scale;
+      disp[i] = sign * magnitude;
+      if (status[i] !== 2) continue;
+      const t = triangulate(i % M.width, Math.floor(i / M.width), disp[i]);
+      const ray = rayFromAngles(t.beta0, t.alpha);
+      range[i] = t.range / 100;
+      xyz[i * 3] = ray[0] * range[i]; xyz[i * 3 + 1] = ray[1] * range[i]; xyz[i * 3 + 2] = ray[2] * range[i];
+      magnitudes.push(magnitude);
+    }
+    magnitudes.sort((a, b) => a - b);
+    const data = { disp, status, range, xyz, color, dispHigh: magnitudes[Math.floor(magnitudes.length * 0.98)] || 1 };
+    cache.set(index, data);
+    return data;
+  }
+
+  // ---------- 画布工具 ----------
+  function overlay(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.max(1, Math.round(canvas.clientWidth * dpr)), height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    const scale = width / W;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    return { ctx, px: 1 / scale * dpr };      // px：一个屏幕像素在原图坐标里的长度
+  }
+  function pointerToImage(event, canvas) {
+    const rect = canvas.getBoundingClientRect();
+    return [(event.clientX - rect.left) / rect.width * W, (event.clientY - rect.top) / rect.height * H];
+  }
+  function strokeHalo(ctx, px, color, width = 1.6) {
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(8, 12, 20, 0.7)'; ctx.lineWidth = (width + 2) * px; ctx.stroke();
+    ctx.strokeStyle = color; ctx.lineWidth = width * px; ctx.stroke();
+  }
+  function marker(ctx, px, point, color, label) {
+    ctx.beginPath(); ctx.arc(point[0], point[1], 7 * px, 0, Math.PI * 2);
+    strokeHalo(ctx, px, color, 2);
+    if (label) {
+      ctx.font = `600 ${12 * px}px sans-serif`;
+      const flip = point[0] > W - 120 * px;
+      ctx.textAlign = flip ? 'right' : 'left';
+      const x = point[0] + (flip ? -11 : 11) * px, y = point[1] - 9 * px;
+      ctx.lineWidth = 3 * px; ctx.strokeStyle = 'rgba(8, 12, 20, 0.8)'; ctx.strokeText(label, x, y);
+      ctx.fillStyle = color; ctx.fillText(label, x, y);
+    }
+  }
+
+  // ---------- 第 1 步：圆心 ----------
+  function drawCalib() {
+    const pair = D.pairs[state.pair];
+    for (const c of [0, 1]) {
+      const { ctx, px } = overlay($(`c-ov${c}`));
+      if (!state.dots || !pair.dots_raw) continue;
+      const color = css(c ? '--cam1' : '--cam0');
+      pair.dots_raw[c].forEach((point, i) => {
+        ctx.beginPath(); ctx.arc(point[0], point[1], 6.5 * px, 0, Math.PI * 2);
+        strokeHalo(ctx, px, i === 0 ? css('--photo-mark') : color, 1.6);
+      });
+    }
+    $('dots-note').textContent = pair.dots_raw
+      ? `每张图 ${D.pattern.columns}×${D.pattern.rows} = ${D.pattern.columns * D.pattern.rows} 个圆心，黄圈是检测顺序的第一个。`
+      : '这对照片没有检测到完整点阵。';
+  }
+
+  // ---------- 第 2 步：ERP ----------
+  function viewPoint(c, beta, alpha) {
+    return state.mode === 'erp' ? erpPixel(G, beta, alpha) : rayToRaw(D.cameras[c], rayFromAngles(beta, alpha));
+  }
+  function curve(ctx, c, at, from, to, steps) {
+    ctx.beginPath();
+    let pen = false;
+    for (let i = 0; i <= steps; i++) {
+      const [beta, alpha] = at(from + (to - from) * i / steps);
+      const point = viewPoint(c, beta, alpha);
+      if (!point || point[0] < -40 || point[0] > W + 40 || point[1] < -40 || point[1] > H + 40) { pen = false; continue; }
+      if (pen) ctx.lineTo(point[0], point[1]); else ctx.moveTo(point[0], point[1]);
+      pen = true;
+    }
+  }
+  function drawErp() {
+    const lo = erpAngles(G, 0, 0), hi = erpAngles(G, W - 1, H - 1);
+    const ten = 10 / DEG;
+    for (const c of [0, 1]) {
+      const { ctx, px } = overlay($(`e-ov${c}`));
+      if (state.grid) {
+        ctx.lineWidth = px; ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+        for (let a = Math.ceil(lo[1] / ten) * ten; a <= hi[1]; a += ten) { curve(ctx, c, (t) => [t, a], lo[0], hi[0], 80); ctx.stroke(); }
+        for (let b = Math.ceil(lo[0] / ten) * ten; b <= hi[0]; b += ten) { curve(ctx, c, (t) => [b, t], lo[1], hi[1], 60); ctx.stroke(); }
+      }
+      const hover = state.hover;
+      if (!hover) continue;
+      curve(ctx, c, (t) => [t, hover.alpha], lo[0], hi[0], 120);
+      strokeHalo(ctx, px, css('--photo-mark'), 1.6);
+      if (c === 0 && hover.beta0 !== null) { const p = viewPoint(0, hover.beta0, hover.alpha); if (p) marker(ctx, px, p, css('--cam0'), '选中的点'); }
+      if (c === 1 && hover.beta1 !== null) { const p = viewPoint(1, hover.beta1, hover.alpha); if (p) marker(ctx, px, p, css('--cam1'), '模型找到的同一个点'); }
+    }
+    const hover = state.hover, box = $('erp-readout');
+    if (!hover) { box.textContent = '在图上移动鼠标查看。'; return; }
+    const row = erpPixel(G, 0, hover.alpha)[1];
+    let text = `<b>α = ${fmt(hover.alpha * DEG, 2)}°</b>，对应 ERP 图第 <span class="num">${fmt(row, 0)}</span> 行。两张图里黄线上的内容是同一个平面切出来的。`;
+    if (hover.beta0 !== null && hover.beta1 !== null) {
+      text += ` 相机 0 里 β = ${fmt(hover.beta0 * DEG, 2)}°，相机 1 里同一个点在 β = ${fmt(hover.beta1 * DEG, 2)}°，在这张 ${W} 像素宽的图上相差 <b class="num">${fmt(Math.abs(hover.beta1 - hover.beta0) / G.step, 1)} 列</b>，这就是第 3 步要算的视差。`;
+    } else if (hover.beta0 !== null) {
+      text += ` 这个像素没有有效的匹配结果，所以相机 1 上没有标出对应点。`;
+    }
+    box.innerHTML = text;
+  }
+  async function setHover(c, x, y) {
+    const [beta, alpha] = state.mode === 'erp' ? erpAngles(G, x, y) : rawToAngles(D.cameras[c], x, y);
+    const hover = { alpha, beta0: null, beta1: null };
+    if (c === 0) {
+      hover.beta0 = beta;
+      const pairIndex = state.pair;
+    const data = await pairData(pairIndex);
+    if (pairIndex !== state.pair) return;
+      const [u, v] = erpPixel(M, beta, alpha), ui = Math.round(u), vi = Math.round(v);
+      if (ui >= 0 && vi >= 0 && ui < M.width && vi < M.height && data.status[vi * M.width + ui] === 2) {
+        hover.beta1 = beta - data.disp[vi * M.width + ui] * M.step;
+      }
+    }
+    state.hover = hover;
+    drawErp();
+  }
+
+  // ---------- 第 3 步：视差与深度 ----------
+  const STOPS = ['#440154', '#482878', '#3e4a89', '#31688e', '#26828e', '#1f9e89', '#35b779', '#6ece58', '#fde725'];
+  const LUT = (() => {
+    const rgb = STOPS.map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)));
+    const table = new Uint8Array(256 * 3);
+    for (let i = 0; i < 256; i++) {
+      const t = i / 255 * (rgb.length - 1), k = Math.min(rgb.length - 2, Math.floor(t)), f = t - k;
+      for (let ch = 0; ch < 3; ch++) table[i * 3 + ch] = Math.round(rgb[k][ch] + (rgb[k + 1][ch] - rgb[k][ch]) * f);
+    }
+    return table;
+  })();
+  const NEAR = 0.15;   // 米，深度色标的近端
+  function hexToRgb(value) {
+    const probe = document.createElement('canvas').getContext('2d');
+    probe.fillStyle = value; probe.fillRect(0, 0, 1, 1);
+    return probe.getImageData(0, 0, 1, 1).data;
+  }
+  async function drawMap() {
+    const pairIndex = state.pair;
+    const data = await pairData(pairIndex);
+    if (pairIndex !== state.pair) return;
+    const canvas = $('d-map');
+    canvas.width = M.width; canvas.height = M.height;
+    const ctx = canvas.getContext('2d'), image = ctx.createImageData(M.width, M.height), out = image.data;
+    const empty = hexToRgb(css('--sunken'));
+    for (let i = 0; i < data.status.length; i++) {
+      let r = empty[0], g = empty[1], b = empty[2];
+      if (data.status[i] === 2) {
+        // 两种显示都让近处更亮。
+        const t = state.map === 'disp' ? Math.abs(data.disp[i]) / data.dispHigh
+                                       : 1 - (data.range[i] - NEAR) / (state.far - NEAR);
+        const k = Math.round(Math.min(1, Math.max(0, t)) * 255) * 3;
+        r = LUT[k]; g = LUT[k + 1]; b = LUT[k + 2];
+      }
+      out[i * 4] = r; out[i * 4 + 1] = g; out[i * 4 + 2] = b; out[i * 4 + 3] = 255;
+    }
+    ctx.putImageData(image, 0, 0);
+    const ramp = `linear-gradient(90deg, ${STOPS.join(', ')})`;
+    $('ramp').style.background = ramp;
+    if (state.map === 'disp') { $('legend-lo').textContent = '视差 0 px（远）'; $('legend-hi').textContent = `${fmt(data.dispHigh, 0)} px 以上（近）`; }
+    else { $('legend-lo').textContent = `距离 ${fmt(state.far, 1)} m 以外`; $('legend-hi').textContent = `${fmt(NEAR, 2)} m`; }
+  }
+  function drawProbe() {
+    const probe = state.probe;
+    for (const id of ['d-ov', 'd-map-ov']) {
+      const { ctx, px } = overlay($(id));
+      if (!probe) continue;
+      const x = (probe.u + 0.5) * W / M.width - 0.5, y = (probe.v + 0.5) * H / M.height - 0.5;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.moveTo(x, 0); ctx.lineTo(x, H);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)'; ctx.lineWidth = px; ctx.stroke();
+      marker(ctx, px, [x, y], css('--photo-mark'));
+    }
+  }
+  async function drawCalc() {
+    const probe = state.probe, box = $('calc');
+    if (!probe) return;
+    const pairIndex = state.pair;
+    const data = await pairData(pairIndex), i = probe.v * M.width + probe.u;
+    if (pairIndex !== state.pair || probe !== state.probe) return;
+    const rows = [['像素', `列 u = ${probe.u}，行 v = ${probe.v}（${M.width}×${M.height} 的图上）`]];
+    if (data.status[i] !== 2) {
+      rows.push(['结果', data.status[i] === 1 ? '这个像素没有通过左右一致性检查，不给深度。常见原因是一台相机能看到、另一台被挡住。' : '这个位置在矫正后的有效画面之外。']);
+    } else {
+      const d = data.disp[i], t = triangulate(probe.u, probe.v, d);
+      const near = triangulate(probe.u, probe.v, d + Math.sign(d) * 0.25).range, far = triangulate(probe.u, probe.v, d - Math.sign(d) * 0.25).range;
+      const metres = (cm) => `${fmt(cm / 100, cm < 100 ? 3 : 2)} m`;
+      rows.push(
+        ['视差 d', `${fmt(Math.abs(d), 2)} px（相机 1 里靠${d < 0 ? '右' : '左'}这么多列）`],
+        ['夹角 δ', `|d| × Δ = ${fmt(Math.abs(d), 2)} × ${fmt(M.step * DEG, 4)}° = ${fmt(Math.abs(t.delta) * DEG, 3)}°`],
+        ['视线方向', `β₀ = ${fmt(t.beta0 * DEG, 2)}°，β₁ = β₀ + δ = ${fmt(t.beta1 * DEG, 2)}°，α = ${fmt(t.alpha * DEG, 2)}°`],
+        ['距离 r', `B·cos β₁ / sin δ = ${fmt(B, 3)} cm × ${fmt(Math.cos(t.beta1), 4)} / ${fmt(Math.sin(Math.abs(t.delta)), 5)}`],
+        ['', `= ${metres(t.range)}`, 'key'],
+        ['深度 Z', `r·cos β₀·cos α = ${metres(t.z)}（沿正前方的分量）`],
+        ['灵敏度', far > 0 ? `视差若差 ±0.25 px，距离在 ${metres(near)} 到 ${metres(far)} 之间` : `视差若小 0.25 px 就超出可测范围，这么远的距离已经不可靠`],
+      );
+    }
+    box.innerHTML = rows.map(([k, v, cls]) => `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ''}>${v}</dd>`).join('');
+  }
+  function setProbe(x, y) {
+    const u = Math.min(M.width - 1, Math.max(0, Math.round((x + 0.5) * M.width / W - 0.5)));
+    const v = Math.min(M.height - 1, Math.max(0, Math.round((y + 0.5) * M.height / H - 0.5)));
+    state.probe = { u, v };
+    drawProbe(); drawCalc();
+  }
+
+  function drawDiagram() {
+    // 示意图，角度做了夸大。C1 在左，C0 在右，P 在上方。
+    const c1 = [70, 190], c0 = [190, 190], p = [250, 34];
+    const arc = (center, radius, from, to) => {   // 角度从竖直向上起算，向右为正
+      const point = (a) => [center[0] + radius * Math.sin(a), center[1] - radius * Math.cos(a)];
+      const [s, e] = [point(from), point(to)];
+      return `M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${radius} ${radius} 0 0 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`;
+    };
+    const b0 = Math.atan2(p[0] - c0[0], c0[1] - p[1]), b1 = Math.atan2(p[0] - c1[0], c1[1] - p[1]);
+    const mid = (center, radius, a) => [center[0] + radius * Math.sin(a), center[1] - radius * Math.cos(a)];
+    const l0 = mid(c0, 58, b0 / 2), l1 = mid(c1, 62, b1 / 2);
+    // P 处的夹角：两条视线反向延长的方向
+    const pa = Math.PI + b0, pb = Math.PI + b1;
+    const pArc = (() => { const r = 44, pt = (a) => [p[0] + r * Math.sin(a), p[1] - r * Math.cos(a)]; const s = pt(pa), e = pt(pb); return `M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 0 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`; })();
+    const lp = [p[0] - 46, p[1] + 66];
+    $('diagram').innerHTML = `
+      <svg viewBox="0 0 320 226" role="img" aria-label="相机 0、相机 1 和空间点 P 构成的三角形">
+        <line x1="${c1[0]}" y1="${c1[1]}" x2="${c0[0]}" y2="${c0[1]}" stroke="var(--ink)" stroke-width="2"/>
+        <line x1="${c1[0]}" y1="${c1[1]}" x2="${c1[0]}" y2="70" stroke="var(--ink-3)" stroke-dasharray="4 4"/>
+        <line x1="${c0[0]}" y1="${c0[1]}" x2="${c0[0]}" y2="70" stroke="var(--ink-3)" stroke-dasharray="4 4"/>
+        <line x1="${c1[0]}" y1="${c1[1]}" x2="${p[0]}" y2="${p[1]}" stroke="var(--cam1)" stroke-width="2"/>
+        <line x1="${c0[0]}" y1="${c0[1]}" x2="${p[0]}" y2="${p[1]}" stroke="var(--cam0)" stroke-width="2"/>
+        <path d="${arc(c1, 46, 0, b1)}" fill="none" stroke="var(--cam1)" stroke-width="1.5"/>
+        <path d="${arc(c0, 42, 0, b0)}" fill="none" stroke="var(--cam0)" stroke-width="1.5"/>
+        <path d="${pArc}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+        <circle cx="${c1[0]}" cy="${c1[1]}" r="6" fill="var(--cam1)" stroke="var(--bg)" stroke-width="2"/>
+        <circle cx="${c0[0]}" cy="${c0[1]}" r="6" fill="var(--cam0)" stroke="var(--bg)" stroke-width="2"/>
+        <circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>
+        <text x="${l1[0]}" y="${l1[1]}" text-anchor="middle">β₁</text>
+        <text x="${l0[0]}" y="${l0[1]}" text-anchor="middle">β₀</text>
+        <text x="${lp[0]}" y="${lp[1]}" text-anchor="middle">δ</text>
+        <text x="${p[0] + 10}" y="${p[1] + 4}">P</text>
+        <text x="${(c0[0] + p[0]) / 2 + 10}" y="${(c0[1] + p[1]) / 2 + 12}">r</text>
+        <text x="${(c0[0] + c1[0]) / 2}" y="${c0[1] + 18}" text-anchor="middle">基线 B = ${fmt(B, 2)} cm</text>
+        <text x="${c1[0]}" y="${c1[1] + 30}" text-anchor="middle">相机 1</text>
+        <text x="${c0[0]}" y="${c0[1] + 30}" text-anchor="middle">相机 0</text>
+        <text x="${c0[0]}" y="62" text-anchor="middle">正前方</text>
+        <text x="160" y="16" text-anchor="middle" style="fill: var(--ink)">r = B · cos β₁ / sin δ，其中 δ = β₁ − β₀</text>
+      </svg>`;
+  }
+
+  // ---------- 点云 ----------
+  async function drawCloud() {
+    const pairIndex = state.pair;
+    const data = await pairData(pairIndex);
+    if (pairIndex !== state.pair) return;
+    const canvas = $('cloud'), cw = canvas.width, ch = canvas.height;
+    const ctx = canvas.getContext('2d'), image = ctx.createImageData(cw, ch), out = image.data;
+    const empty = hexToRgb(css('--sunken'));
+    for (let i = 0; i < cw * ch; i++) { out[i * 4] = empty[0]; out[i * 4 + 1] = empty[1]; out[i * 4 + 2] = empty[2]; out[i * 4 + 3] = 255; }
+    const zbuf = new Float32Array(cw * ch).fill(Infinity);
+    const pivot = Math.min(state.far * 0.45, 1.2), eye = pivot * 1.9 + 0.25, focal = cw * 0.95;
+    const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    const project = (x, y, z) => {
+      const dz = z - pivot, x1 = x * cy + dz * sy, z1 = -x * sy + dz * cy;
+      const y2 = y * cp + z1 * sp, z2 = -y * sp + z1 * cp, vz = z2 + eye;
+      return vz > 0.03 ? [cw / 2 + focal * x1 / vz, ch * 0.5 + focal * y2 / vz, vz] : null;
+    };
+    let shown = 0;
+    for (let i = 0; i < data.status.length; i++) {
+      if (data.status[i] !== 2 || data.range[i] > state.far) continue;
+      const q = project(data.xyz[i * 3], data.xyz[i * 3 + 1], data.xyz[i * 3 + 2]);
+      if (!q) continue;
+      shown++;
+      const size = Math.min(5, Math.max(1, Math.ceil(focal * data.range[i] * M.step / q[2])));
+      const x0 = Math.round(q[0] - size / 2), y0 = Math.round(q[1] - size / 2);
+      for (let dy = 0; dy < size; dy++) {
+        const yy = y0 + dy; if (yy < 0 || yy >= ch) continue;
+        for (let dx = 0; dx < size; dx++) {
+          const xx = x0 + dx; if (xx < 0 || xx >= cw) continue;
+          const k = yy * cw + xx;
+          if (q[2] < zbuf[k]) { zbuf[k] = q[2]; out[k * 4] = data.color[i * 4]; out[k * 4 + 1] = data.color[i * 4 + 1]; out[k * 4 + 2] = data.color[i * 4 + 2]; }
+        }
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    for (const [x, color] of [[C1X / 100, css('--cam1')], [0, css('--cam0')]]) {
+      const q = project(x, 0, 0); if (!q) continue;
+      ctx.beginPath(); ctx.arc(q[0], q[1], 7, 0, Math.PI * 2);
+      ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = css('--surface'); ctx.stroke();
+    }
+    $('cloud-count').textContent = `显示 ${shown.toLocaleString('zh-CN')} 个点（${fmt(state.far, 1)} m 以内）`;
+  }
+  const VIEWS = { front: [0, 0], side: [-0.55, 0.22], top: [0, 1.25] };
+  function setView(name) {
+    state.view = name;
+    if (VIEWS[name]) [state.yaw, state.pitch] = VIEWS[name];
+    for (const key of Object.keys(VIEWS)) $(`view-${key}`).setAttribute('aria-pressed', String(key === name));
+    drawCloud();
+  }
+
+  // ---------- 图表 ----------
+  const tip = $('tip');
+  function bindTips(root) {
+    root.querySelectorAll('[data-tip]').forEach((el) => {
+      el.addEventListener('pointerenter', () => { tip.textContent = el.dataset.tip; tip.hidden = false; });
+      el.addEventListener('pointermove', (e) => {
+        const x = Math.min(window.innerWidth - tip.offsetWidth - 8, e.clientX + 12);
+        tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, e.clientY - tip.offsetHeight - 10)}px`;
+      });
+      el.addEventListener('pointerleave', () => { tip.hidden = true; });
+    });
+  }
+  function chartReprojection() {
+    const box = $('chart-reproj'), width = Math.max(280, box.clientWidth), height = 132;
+    const left = 62, right = 14, top = 10, bottom = 34, rowH = (height - top - bottom) / 2;
+    const all = D.cameras.flatMap((cam) => cam.per_image.map((item) => item[1]));
+    const max = Math.ceil(Math.max(...all) / 0.02) * 0.02;
+    const x = (value) => left + value / max * (width - left - right);
+    let svg = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="两台相机每张标定照片的重投影误差">`;
+    for (let t = 0; t <= max + 1e-9; t += 0.02) {
+      svg += `<line class="axis" x1="${x(t)}" y1="${top}" x2="${x(t)}" y2="${height - bottom}"/><text x="${x(t)}" y="${height - bottom + 15}" text-anchor="middle">${fmt(t, 2)}</text>`;
+    }
+    svg += `<text x="${(left + width - right) / 2}" y="${height - 3}" text-anchor="middle">平均重投影误差（像素）</text>`;
+    D.cameras.forEach((cam, c) => {
+      const y = top + rowH * (c + 0.5);
+      svg += `<text x="0" y="${y + 4}">相机 ${c}</text><circle cx="${left - 14}" cy="${y}" r="4" fill="var(--cam${c})"/>`;
+      cam.per_image.forEach(([name, value]) => {
+        svg += `<circle cx="${x(value)}" cy="${y}" r="5.5" fill="var(--cam${c})" stroke="var(--bg)" stroke-width="2"/>`
+             + `<circle cx="${x(value)}" cy="${y}" r="11" fill="transparent" data-tip="${name}：${fmt(value, 3)} px"/>`;
+      });
+    });
+    box.innerHTML = svg + '</svg>';
+    bindTips(box);
+  }
+  function chartBoards() {
+    const box = $('chart-boards'), width = Math.max(280, box.clientWidth);
+    const xs = D.boards.flatMap((b) => [b.left[0], b.right[0]]), zs = D.boards.flatMap((b) => [b.left[2], b.right[2]]);
+    const xMin = Math.floor((Math.min(...xs, C1X) - 4) / 10) * 10, xMax = Math.ceil((Math.max(...xs, 0) + 4) / 10) * 10;
+    const zMax = Math.ceil((Math.max(...zs) + 3) / 10) * 10;
+    const left = 40, right = 12, top = 10, bottom = 36;
+    const scale = (width - left - right) / (xMax - xMin), height = Math.round(top + bottom + zMax * scale);
+    const X = (v) => left + (v - xMin) * scale, Z = (v) => height - bottom - v * scale;
+    let svg = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="标定板位置俯视图">`;
+    for (let t = xMin; t <= xMax; t += 10) svg += `<line class="axis" x1="${X(t)}" y1="${Z(0)}" x2="${X(t)}" y2="${Z(zMax)}"/><text x="${X(t)}" y="${Z(0) + 15}" text-anchor="middle">${t}</text>`;
+    for (let t = 0; t <= zMax; t += 10) svg += `<line class="axis" x1="${X(xMin)}" y1="${Z(t)}" x2="${X(xMax)}" y2="${Z(t)}"/><text x="${left - 7}" y="${Z(t) + 4}" text-anchor="end">${t}</text>`;
+    svg += `<text x="${(X(xMin) + X(xMax)) / 2}" y="${height - 4}" text-anchor="middle">左右 X（cm）　纵轴：前方 Z（cm）</text>`;
+    const half = G.step * W / 2;
+    for (const edge of [G.beta_c - half, G.beta_c + half]) {
+      const reach = Math.min(zMax, edge < 0 ? (xMin - 0) / Math.tan(edge) : (xMax - 0) / Math.tan(edge));
+      svg += `<line x1="${X(0)}" y1="${Z(0)}" x2="${X(Math.tan(edge) * reach)}" y2="${Z(reach)}" stroke="var(--ink-3)" stroke-dasharray="4 4"/>`;
+    }
+    svg += `<text x="${X(0) + 6}" y="${Z(zMax) + 14}">虚线内是 ERP 图的视野</text>`;
+    const current = D.pairs[state.pair].id;
+    const ordered = [...D.boards].sort((a, b) => (a.pair === current) - (b.pair === current));
+    for (const b of ordered) {
+      const on = b.pair === current;
+      const line = `x1="${X(b.left[0])}" y1="${Z(b.left[2])}" x2="${X(b.right[0])}" y2="${Z(b.right[2])}" stroke-linecap="round"`;
+      svg += `<line ${line} stroke="${on ? 'var(--cam0)' : 'var(--ink-3)'}" stroke-width="${on ? 4 : 2.5}" opacity="${on ? 1 : 0.75}"/>`
+           + `<line ${line} stroke="transparent" stroke-width="14" data-tip="第 ${b.pair} 对：板中心距相机 0 约 ${fmt(b.range_cm, 1)} cm"/>`;
+      if (on) svg += `<text x="${X(Math.max(b.left[0], b.right[0])) + 6}" y="${Z((b.left[2] + b.right[2]) / 2) + 4}" style="fill: var(--ink)">第 ${b.pair} 对，${fmt(b.range_cm, 0)} cm</text>`;
+    }
+    svg += `<circle cx="${X(C1X)}" cy="${Z(0)}" r="5" fill="var(--cam1)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(0)}" cy="${Z(0)}" r="5" fill="var(--cam0)" stroke="var(--bg)" stroke-width="2"/>`;
+    box.innerHTML = svg + '</svg>';
+    bindTips(box);
+  }
+
+  // ---------- 静态文字 ----------
+  function fillStatic() {
+    const S = D.stereo, K = D.checks, cams = D.cameras;
+    const hfov = G.step * W * DEG, vfov = G.step * H * DEG;
+    const R = S.rotation, turn = Math.acos(Math.min(1, (R[0][0] + R[1][1] + R[2][2] - 1) / 2)) * DEG;
+    $('eyebrow').textContent = `标定轮次 ${D.run} · 两台 USB 摄像头 · ${W}×${H}`;
+    $('stereo-facts').innerHTML = [
+      ['基线（两台相机光心的距离）', fmt(S.baseline_cm, 3), 'cm'],
+      ['两台相机朝向相差', fmt(turn, 2), '°'],
+      ['双目标定 RMS', fmt(S.rms_px, 3), 'px'],
+      ['采用的照片对', `${S.accepted_pairs}`, '对'],
+    ].map(([k, v, u]) => `<div><dt>${k}</dt><dd>${v}<small>${u}</small></dd></div>`).join('');
+    const names = ['k1', 'k2', 'p1', 'p2', 'k3'];
+    const row = (label, f) => `<tr><td>${label}</td><td class="num">${f(cams[0])}</td><td class="num">${f(cams[1])}</td></tr>`;
+    $('intrinsics').innerHTML = `<thead><tr><th></th><th><span class="sw sw0"></span>相机 0</th><th><span class="sw sw1"></span>相机 1</th></tr></thead><tbody>`
+      + row('焦距 fx', (c) => fmt(c.K[0][0], 1)) + row('焦距 fy', (c) => fmt(c.K[1][1], 1))
+      + row('主点 cx', (c) => fmt(c.K[0][2], 1)) + row('主点 cy', (c) => fmt(c.K[1][2], 1))
+      + names.map((n, i) => row(`畸变 ${n}`, (c) => fmt(c.dist[i], 4))).join('')
+      + row('单目 RMS（px）', (c) => fmt(c.rms_px, 4)) + row('采纳照片', (c) => `${c.accepted}/${c.total}`) + '</tbody>';
+    $('erp-facts').innerHTML = [
+      ['ERP 图视野（横 × 纵）', `${fmt(hfov, 1)}° × ${fmt(vfov, 1)}°`, ''],
+      ['每个像素的张角 Δ', fmt(G.step * DEG, 4), '°'],
+      ['对应点的行号差（中位数）', fmt(K.row_error_median_px, 3), 'px'],
+      ['行号差 95 分位', fmt(K.row_error_p95_px, 3), 'px'],
+    ].map(([k, v, u]) => `<div><dt>${k}</dt><dd>${v}<small>${u}</small></dd></div>`).join('');
+    $('erp-compare').innerHTML = `针孔矫正把画面投到一个平面上，越靠边拉伸越大，视野接近 180° 时无法表示。ERP 图上每个像素的张角相同，更适合广角和鱼眼镜头，代价是直线在图里会变弯。`
+      + `这两台相机的横向视野约 ${fmt(D.raw_hfov_deg, 0)}°，两种矫正都能用：同样的 ${K.dots} 个圆心，针孔矫正的行号差中位数是 ${fmt(S.pinhole_row_error_median_px, 3)} px，ERP 是 ${fmt(K.row_error_median_px, 3)} px，这批拟合照片上的对齐统计相近，尚不说明新照片表现相同。`
+      + `ERP 图有内容的像素占 ${fmt(D.erp_coverage[0] * 100, 1)}% 和 ${fmt(D.erp_coverage[1] * 100, 1)}%。`;
+    $('checks').innerHTML = [
+      `自检对象是 ${K.pairs} 对标定照片里的 ${K.dots} 个圆心，板距相机 ${fmt(K.board_range_cm[0], 0)}～${fmt(K.board_range_cm[1], 0)} cm。`,
+      `只用两张图里的圆心坐标按上面的公式算三维位置：相邻圆心间距中位数 <b>${fmt(K.geometric_spacing_median_cm, 4)} cm</b>（配置里填的点距是 ${fmt(K.spacing_cm, 0)} cm，5%～95% 分位为 ${fmt(K.geometric_spacing_p5_p95_cm[0], 3)}～${fmt(K.geometric_spacing_p5_p95_cm[1], 3)} cm）。`,
+      `改用模型给出的视差：${K.dots_with_depth} 个圆心处有有效视差，换算出的距离与上一条相差中位数 <b>${fmt(K.range_error_median_pct, 2)}%</b>，95 分位 ${fmt(K.range_error_p95_pct, 2)}%；相邻圆心间距中位数 ${fmt(K.model_spacing_median_cm, 3)} cm。`,
+      `${K.pairs} 对照片的有效像素比例平均 ${fmt(K.valid_ratio_mean * 100, 1)}%，最低 ${fmt(K.valid_ratio_range[0] * 100, 1)}%，最高 ${fmt(K.valid_ratio_range[1] * 100, 1)}%。`,
+    ].map((t) => `<li>${t}</li>`).join('');
+    $('limits').innerHTML = [
+      '这些照片本身参与了标定拟合，上面的自检只能说明整条流程内部自洽，不能当作测距精度。真实距离还没有用卷尺验收。',
+      '本页展示的是旧支架数据，模型视差已离线生成；浏览器只进行换算与显示。更换支架后需要重新标定并独立验收。',
+      '彩色距离图显示到相机的直线距离 r；读数另列前向深度 Z，两者在画面边缘并不相等。',
+      '标定板都在 15～45 cm 处。更远处的深度靠外推，基线只有 3.8 cm，距离误差大致随距离的平方增长。',
+      '配置里的点距 1 cm 尚未对实物核实。点距若有偏差，所有距离会按同样比例偏。',
+      '实时预览（live_depth.sh）目前仍用针孔矫正。ERP 矫正只在 demo/ 目录的离线脚本里实现，没有改动原有程序。',
+    ].map((t) => `<li>${t}</li>`).join('');
+    $('repro').textContent = '# 重新生成本页（在项目根目录执行）\n~/.cache/stereo-raft/venv/bin/python demo/build_demo.py';
+  }
+  function fillPipeline() {
+    const pair = D.pairs[state.pair], S = D.stereo;
+    $('pipeline').innerHTML = [
+      ['输入', `${W}×${H}`, '', `第 ${pair.id} 对照片，两台相机各一张`],
+      ['1 标定', fmt(S.baseline_cm, 2), 'cm', `基线长度。双目 RMS ${fmt(S.rms_px, 2)} px`],
+      ['2 ERP 矫正', fmt(pair.row_error_median_px ?? D.checks.row_error_median_px, 2), 'px', '这对照片里圆心的行号差（中位数）'],
+      ['3 视差 → 深度', fmt(pair.valid_ratio * 100, 1), '%', `像素通过检查，前向深度 Z 中位数 ${fmt(pair.median_depth_m, 2)} m`],
+    ].map(([step, big, unit, what]) => `<li><span class="step">${step}</span><span class="big">${big}<small>${unit}</small></span><span class="what">${what}</span></li>`).join('');
+  }
+
+  // ---------- 状态切换 ----------
+  function setMode(mode) {
+    state.mode = mode;
+    $('mode-raw').setAttribute('aria-pressed', String(mode === 'raw'));
+    $('mode-erp').setAttribute('aria-pressed', String(mode === 'erp'));
+    const pair = D.pairs[state.pair];
+    for (const c of [0, 1]) $(`e-img${c}`).src = pair[mode][c];
+    drawErp();
+  }
+  async function setPair(index) {
+    state.pair = index;
+    const pair = D.pairs[index];
+    document.querySelectorAll('#pairs button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+    for (const c of [0, 1]) $(`c-img${c}`).src = pair.raw[c];
+    $('d-img').src = pair.erp[0];
+    fillPipeline(); drawCalib(); chartBoards();
+    // 默认选中标定板中间的一个圆心，页面一打开就有内容可看。
+    const dot = pair.dots_erp ? pair.dots_erp[0][Math.floor(pair.dots_erp[0].length / 2) + 3] : [W / 2, H / 2];
+    setMode(state.mode);
+    const [beta, alpha] = erpAngles(G, dot[0], dot[1]);
+    const data = await pairData(index);
+    if (state.pair !== index) return;
+    const [u, v] = erpPixel(M, beta, alpha), k = Math.round(v) * M.width + Math.round(u);
+    state.hover = { alpha, beta0: beta, beta1: data.status[k] === 2 ? beta - data.disp[k] * M.step : null };
+    drawErp();
+    setProbe(dot[0], dot[1]);
+    drawMap(); drawCloud();
+  }
+  function redrawAll() { drawCalib(); drawErp(); drawProbe(); drawMap(); drawCloud(); chartReprojection(); chartBoards(); }
+
+  // ---------- 事件 ----------
+  $('pairs').innerHTML = D.pairs.map((pair, i) => `<button type="button" aria-pressed="false" aria-label="第 ${pair.id} 对照片" data-i="${i}"><img src="${pair.raw[0]}" alt=""><span>${pair.id}</span></button>`).join('');
+  $('pairs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setPair(Number(b.dataset.i)); });
+  $('show-dots').addEventListener('change', (e) => { state.dots = e.target.checked; drawCalib(); });
+  $('show-grid').addEventListener('change', (e) => { state.grid = e.target.checked; drawErp(); });
+  $('mode-raw').addEventListener('click', () => setMode('raw'));
+  $('mode-erp').addEventListener('click', () => setMode('erp'));
+  for (const c of [0, 1]) {
+    const canvas = $(`e-ov${c}`);
+    const move = (e) => { const [x, y] = pointerToImage(e, canvas); setHover(c, x, y); };
+    canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerdown', move);
+  }
+  for (const id of ['d-ov', 'd-map-ov']) {
+    const canvas = $(id);
+    const move = (e) => { const [x, y] = pointerToImage(e, canvas); setProbe(x, y); };
+    canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerdown', move);
+  }
+  const setMap = (mode) => { state.map = mode; $('map-disp').setAttribute('aria-pressed', String(mode === 'disp')); $('map-depth').setAttribute('aria-pressed', String(mode === 'depth')); drawMap(); };
+  $('map-disp').addEventListener('click', () => setMap('disp'));
+  $('map-depth').addEventListener('click', () => setMap('depth'));
+  const farInput = $('far');
+  const applyFar = () => { state.far = Number(farInput.value); $('far-value').textContent = `${fmt(state.far, 1)} m`; };
+  farInput.addEventListener('input', () => { applyFar(); if (state.map === 'depth') drawMap(); drawCloud(); });
+  for (const key of Object.keys(VIEWS)) $(`view-${key}`).addEventListener('click', () => setView(key));
+  (() => {
+    const canvas = $('cloud'); let last = null;
+    canvas.addEventListener('pointerdown', (e) => { last = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!last) return;
+      state.yaw -= (e.clientX - last[0]) * 0.006;
+      state.pitch = Math.max(-0.3, Math.min(1.45, state.pitch + (e.clientY - last[1]) * 0.006));
+      last = [e.clientX, e.clientY];
+      for (const key of Object.keys(VIEWS)) $(`view-${key}`).setAttribute('aria-pressed', 'false');
+      drawCloud();
+    });
+    const end = () => { last = null; };
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  })();
+  let resizeTimer = 0;
+  new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(redrawAll, 80); }).observe(document.querySelector('.page'));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll);
+  new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  applyFar(); fillStatic(); drawDiagram(); chartReprojection();
+  setPair(0);
+})();
+</script>

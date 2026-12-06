@@ -1,0 +1,157 @@
+"""用已保存的双目标定参数计算一对照片的视差和深度。"""
+
+import argparse
+from pathlib import Path
+
+import cv2 as cv
+import numpy as np
+import yaml
+
+
+def read_parameters(path, first_label, second_label):
+    first_text, second_text = path.read_text().split(second_label, 1)
+    if not first_text.startswith(first_label):
+        raise ValueError(f'无法识别标定文件格式：{path}')
+    matrix = np.fromstring(first_text[len(first_label):], sep=' ').reshape(3, 3)
+    vector = np.fromstring(second_text, sep=' ')
+    return matrix, vector
+
+
+def rectify_pair(images, params, image_size):
+    cameras = [read_parameters(params / f'camera{i}_intrinsics.dat', 'intrinsic:', 'distortion:')
+               for i in range(2)]
+    (r0, t0), (r1, t1) = [read_parameters(params / f'camera{i}_rot_trans.dat', 'R:', 'T:')
+                          for i in range(2)]
+    rotation = r1 @ r0.T
+    translation = t1 - rotation @ t0
+    (k0, d0), (k1, d1) = cameras
+    rr0, rr1, p0, p1, q, _, _ = cv.stereoRectify(
+        k0, d0, k1, d1, image_size, rotation, translation,
+        flags=cv.CALIB_ZERO_DISPARITY, alpha=-1,
+    )
+    if not np.isfinite(q).all() or p0[0, 0] <= 0:
+        raise ValueError('标定参数未能生成有效的校正矩阵。')
+
+    rectified, masks = [], []
+    width, height = image_size
+    for image, (matrix, distortion), rr, projection in zip(images, cameras, (rr0, rr1), (p0, p1)):
+        map_x, map_y = cv.initUndistortRectifyMap(
+            matrix, distortion, rr, projection, image_size, cv.CV_32FC1,
+        )
+        rectified.append(cv.remap(image, map_x, map_y, cv.INTER_LINEAR))
+        inside = (map_x >= 0) & (map_x < width - 1) & (map_y >= 0) & (map_y < height - 1)
+        masks.append(inside)
+    axis = int(np.argmax(np.abs(p1[:2, 3])))
+    sign = int(-np.sign(p1[axis, 3]))
+    return rectified, masks, q, axis, sign, float(np.linalg.norm(translation))
+
+
+def match_pair(images, masks, axis, sign, count):
+    # SGBM 沿图像行搜索。纵向视差先转置图像，匹配后转回原坐标。
+    gray = [cv.cvtColor(image, cv.COLOR_BGR2GRAY) for image in images]
+    if axis == 1:
+        gray = [cv.transpose(image) for image in gray]
+        masks = [mask.T for mask in masks]
+    if sign == 0:
+        raise ValueError('标定参数的基线为零。')
+    width = gray[0].shape[1]
+    if count is None:
+        count = max(16, (width * 5 // 8) // 16 * 16)
+    if count < 16 or count % 16 or count >= width:
+        raise ValueError(f'视差搜索宽度须为小于 {width} 的 16 的正整数倍。')
+    minimum = 1 if sign > 0 else -count
+    block = 5
+    matcher = cv.StereoSGBM_create(
+        minDisparity=minimum, numDisparities=count, blockSize=block,
+        P1=8 * block**2, P2=32 * block**2,
+        disp12MaxDiff=1, uniquenessRatio=12, speckleWindowSize=80, speckleRange=2,
+        mode=cv.STEREO_SGBM_MODE_SGBM_3WAY,
+    )
+    disparity = matcher.compute(*gray).astype(np.float32) / 16
+    row, col = np.indices(disparity.shape)
+    match_col = np.rint(col - disparity).astype(np.int32)
+    valid = (disparity >= minimum) & (disparity * sign > 0)
+    valid &= masks[0] & (match_col >= 0) & (match_col < width)
+    valid &= masks[1][row, np.clip(match_col, 0, width - 1)]
+    if axis == 1:
+        return disparity.T.copy(), valid.T, minimum, count
+    return disparity, valid, minimum, count
+
+
+def color_preview(data, valid, bounds, name):
+    lower, upper = bounds
+    scaled = np.zeros(data.shape, np.uint8)
+    scaled[valid] = np.clip((data[valid] - lower) * 255 / max(upper - lower, 1e-6), 0, 255)
+    preview = cv.applyColorMap(scaled, cv.COLORMAP_TURBO)
+    preview[~valid] = 0
+    cv.rectangle(preview, (0, 0), (490, 42), (0, 0, 0), -1)
+    cv.putText(preview, name, (12, 29), cv.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+    return preview
+
+
+def write_image(path, image):
+    if not cv.imwrite(str(path), image):
+        raise OSError(f'无法保存 {path}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pair', type=int, default=0, help='照片对编号')
+    parser.add_argument('--config', type=Path, default=Path('calibration_settings.yaml'))
+    parser.add_argument('--parameters', type=Path, default=Path('camera_parameters'))
+    parser.add_argument('--pairs-dir', type=Path, default=Path('frames_pair'))
+    parser.add_argument('--output', type=Path, default=Path('depth_output'))
+    parser.add_argument('--num-disparities', type=int, help='视差搜索宽度，须为 16 的倍数')
+    args = parser.parse_args()
+    settings = yaml.safe_load(args.config.read_text())
+    size = (settings['frame_width'], settings['frame_height'])
+    images = []
+    for i in range(2):
+        path = args.pairs_dir / f'camera{i}_{args.pair}.png'
+        image = cv.imread(str(path))
+        if image is None or image.shape[:2][::-1] != size:
+            raise ValueError(f'图片无法读取或分辨率和标定配置不一致：{path}')
+        images.append(image)
+
+    rectified, masks, q, axis, sign, baseline = rectify_pair(images, args.parameters, size)
+    disparity, valid, minimum, count = match_pair(rectified, masks, axis, sign, args.num_disparities)
+    # 原标定单位为厘米。先用 Q 重投影，然后转为米。
+    depth = cv.reprojectImageTo3D(disparity, q)[:, :, 2].copy() / 100
+    valid &= np.isfinite(depth) & (depth > 0)
+    depth[~valid] = np.nan
+
+    args.output.mkdir(parents=True, exist_ok=True)
+    np.save(args.output / 'depth_m.npy', depth)
+    guide = [image.copy() for image in rectified]
+    for image in guide:
+        for start in range(60, size[1 - axis], 80):
+            if axis == 1:
+                cv.line(image, (start, 0), (start, size[1] - 1), (0, 255, 0), 1)
+            else:
+                cv.line(image, (0, start), (size[0] - 1, start), (0, 255, 0), 1)
+    write_image(args.output / 'rectified.png', np.vstack(guide) if axis == 1 else np.hstack(guide))
+    disparity_bounds = (1, count)
+    write_image(args.output / 'disparity.png', color_preview(np.abs(disparity), valid, disparity_bounds,
+                f'Disparity magnitude: 1-{count} px'))
+    depth_bounds = np.percentile(depth[valid], [5, 95]) if valid.any() else (0, 1)
+    write_image(args.output / 'depth.png', color_preview(depth, valid, depth_bounds,
+                f'Depth: {depth_bounds[0]:.2f}-{depth_bounds[1]:.2f} m'))
+    summary = (
+        f'照片对 {args.pair}\n标定基线 {baseline:.2f} cm\n'
+        f'校正视差方向 {"纵向" if axis else "横向"}\n'
+        f'搜索视差 {minimum} 到 {minimum + count - 1} px\n'
+        f'两路校正有效区域 {masks[0].mean():.1%} / {masks[1].mean():.1%}\n'
+        f'有效深度像素 {valid.mean():.1%}\n'
+    )
+    if valid.any():
+        summary += f'有效深度中位数 {np.median(depth[valid]):.2f} m\n'
+    summary += '按现有参数生成的估计值，尚未进行卷尺测距验证。\n'
+    (args.output / 'results.txt').write_text(summary, encoding='utf-8')
+    print(summary, end='')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (ValueError, OSError, cv.error) as error:
+        raise SystemExit(str(error))

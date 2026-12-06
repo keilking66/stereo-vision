@@ -1,0 +1,19 @@
+# 两台外接 USB 相机的设备编号。实际左右位置待确认。
+camera0: 2  # /dev/video2
+camera1: 4  # /dev/video4
+
+# 两台相机共同使用的采集分辨率。
+frame_width: 1280
+frame_height: 720
+# MJPG 是相机端压缩传输格式，两路 720p 实测均可达到 30 帧/秒。
+capture_fourcc: MJPG
+capture_fps: 30
+
+view_resize: 1
+
+# 横竖对齐填 symmetric。相邻行横向错开半个同排点距时填 asymmetric。
+circle_grid_layout: symmetric
+circle_grid_columns: 7  # 每行几个黑点
+circle_grid_rows: 6  # 总共几行
+circle_grid_column_spacing_cm: 1  # 同一行相邻两个点的中心距，单位为厘米
+circle_grid_row_spacing_cm: 1  # 相邻两行之间的垂直距离，单位为厘米

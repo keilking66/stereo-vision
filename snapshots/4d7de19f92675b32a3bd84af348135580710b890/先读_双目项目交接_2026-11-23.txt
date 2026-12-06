@@ -1,0 +1,208 @@
+双目项目交接
+更新日期 2026-11-24，北京时间（保留原交接文件名）
+项目目录 /home/zwz666/桌面/双目
+
+接手补充：当前重做方向（2026-11-23，优先于下方历史方案讨论）
+
+2026-11-24清理完成：重复协作包解压目录、旧SGBM预览、HTML验收截图、缓存和空目录已清理。当前源码、参数、标定原图、现场诊断、HTML成品及协作ZIP保留；具体清单见清理记录_2026-11-24.md。
+
+HTML演示接手完成：demo/stereo_erp_demo.html 可独立离线打开，使用旧支架run_qv_duiw4照片，展示标定、ERP、RAFT视差转距离及点云。已重新生成并检查几何和浏览器交互；详情见demo/README.md和demo/verification/verification.json。不能据此视为新支架或实时双目验收成功。此前协作压缩包是较早快照，不包含这次完成后的网页。
+
+当前优先级：用户已明确先不讨论机载选型，先在本机把最基本的双目采集、校正和深度验证做成功。
+安装计划更新：用户准备将两台相机移到另一个自制固定架，尚未确认安装完成。接下来的验证以新安装为准；相对位姿改变后须重做双目外参及校正，内参需在最终锁焦条件下重新验证。现有协作压缩包是换架前的诊断快照。
+用户要求整理可转交另一位协作者的资料；协作包为 deliverables/双目项目_协作资料_2026-11-23.zip，解压后先读“先读_协作说明.txt”；工作区内重复的解压目录已清理。
+本轮现场排查证据在 diagnostics/basic_check_20261123_213019/：60 对采集约 30 对/秒，时间差中位数 13.602 ms；保存第 0、30、59 对原图。
+旧参数校正后，新图三组自然特征的上下偏差中位数约 8.22～8.59 px，旧照片第 0 对为 0.85 px。该检查不是标定板验收，当前图可能含运动，不能单独认定相机移动或内参失效。
+当前第 30 对离线复算：RAFT 有效 64.2%，SGBM 密集模式 37.2%；这不是持续实时测试，真实距离仍未验收。
+下一位协作者应优先检查当前装配、焦点和旧标定的适用性，并取得固定机位下新的静止黑点板图对。
+
+以下是长期部署背景，目前不作为本轮工作的前置条件：
+用户已明确：最终用于 RoboMaster 2027 赛季无人机兵种的机载算力板，计算资源受限。
+Fast-FoundationStereo 只用于本机测试和效果对照，不作为机载部署依赖；这是用户明确的选型约束，不是已完成板端测试的结论。
+重做方案应从机载预算出发，同时评估目标硬件可用的传统立体匹配加速和轻量模型。电脑端与机载端使用同一组原始图对比较；模型输出不能当作真实距离标准。
+机载算力板具体型号、内存、系统/推理后端、可用功耗、目标距离、用途及帧率/延迟要求尚未确认，暂不锁定部署算法。
+本次仅明确方案边界，未安装新模型、迁移标定工具或删除旧项目。
+
+一、用户目标与协作要求
+
+用户用两台并排 USB 摄像头，在本机输出在线双目深度图，希望提高有效深度比例和实际测距效果。
+用户希望采用成熟、使用较多的开源项目，中文说明，操作简单。拍标定图要保留手动按 S 保存、自动编号的方式。现有标定板是黑点阵列。
+用户曾询问 Depth Anything 3，也授权选择更适合的模型。本次已接入 RAFT-Stereo 官方实时权重。
+最新讨论是是否换更成熟的标定工具。已建议 Kalibr 做对照，用户尚未确认执行迁移，Kalibr 尚未安装和运行。
+本次用户要求交接文档，让另一个 AI 接手。
+先阅读用户级工作规则与本项目文件。保留当前未提交代码和数据，删除、重标或更换算法前结合用户最新要求判断范围。
+
+二、当前可启动的程序
+
+在项目目录执行
+
+  bash live_depth.sh
+
+程序读取 run_qv_duiw4 标定，使用 RAFT-Stereo。Q 或 Esc 退出。
+窗口左边为校正后的相机 0 画面，右边为 0.5～3 米色标的深度预览。色标以外的有效深度会饱和显示，原计算值继续保留。
+窗口 dt 为两路帧的驱动时间戳差，valid 为通过匹配一致性和有效区域筛选的像素比例。
+该命令已实际打开窗口，并做过限时退出测试。
+GUI 关闭后的同一实时处理入口也做过 128 帧测试，约 19.6 fps。该次画面的有效比例中位数约 54.2%，范围约 50.1%～59.0%。
+实际帧率和覆盖率随场景变化。
+
+离线处理已有照片的命令
+
+  ~/.cache/stereo-raft/venv/bin/python depth.py --matcher raft \
+    --parameters calibration_runs/run_qv_duiw4/camera_parameters \
+    --pairs-dir calibration_runs/run_qv_duiw4/frames_pair \
+    --output calibration_runs/run_qv_duiw4/depth_raft_preview
+
+默认处理第 0 对照片，--pair 可改编号，--raft-width 可调匹配宽度，默认 480。
+depth_m.npy 保存米制深度，NaN 表示无效。depth.png、disparity.png 为伪彩预览，rectified.png 为校正图。
+在线预览本身持续显示，保存这些文件的是离线命令。
+
+三、文件与环境
+
+calib.py
+  单目内参、双目外参、黑点检测、手动采集及坐标轴预览。
+  核心为 OpenCV calibrateCamera 和 stereoCalibrate，双目标定固定已求得的内参。
+depth.py
+  标定参数读取、stereoRectify、initUndistortRectifyMap、remap、深度重投影、离线及实时入口。
+  --matcher raft 采用模型，默认不带该选项仍采用 SGBM。
+raft_matcher.py
+  官方 RAFT-Stereo 模型的适配代码。
+  处理图像转置、翻转和视差正负号，维持相机 0 为参考视角。
+  同时计算正反向匹配，左右一致性阈值 1.5 个匹配分辨率像素。
+  采用官方实时模型结构、7 次迭代、混合精度、纯 PyTorch correlation。
+stereo_capture.py
+  V4L2 控制项写入及读回核验，两线程连续取帧，队列缓存和按时间戳配对。
+  超过阈值的帧丢弃。连续 3 秒没有合格配对会报错退出。
+live_depth.sh
+  一条命令启动本机模型环境与本轮参数。
+calibration_settings.yaml
+  设备路径、分辨率、帧率、共同手动控制项和黑点板参数。
+README.md
+  包含历史命令与新模型命令，部分旧段落引用旧轮次及旧基线，使用前核对。
+
+模型及 Python 环境放在项目外
+  /home/zwz666/.cache/stereo-raft/RAFT-Stereo
+  /home/zwz666/.cache/stereo-raft/models/raftstereo-realtime.pth
+  /home/zwz666/.cache/stereo-raft/venv/bin/python
+  /home/zwz666/.cache/stereo-raft/models.zip
+官方仓库 https://github.com/princeton-vl/RAFT-Stereo
+源码提交 6e93ed2169bd858dbb43033988563f3b0bb49506
+官方权重来自仓库 download_models.sh 引用的 Dropbox 压缩包。
+已核验本机 Python 3.11、PyTorch 2.7.0+cu126、CUDA 可用、OpenCV 5.1.0。
+GPU 为 RTX 4050 Laptop，显存 6 GB。
+项目系统 python3 也可运行 SGBM 和标定，其 OpenCV 为 4.6.0。
+PyTorch 与 CUDA 依赖通过已有 IsaacLab 环境文件的硬链接复用到新虚拟环境，避免重复下载大型依赖。新环境有独立目录，后续包管理升级应留意硬链接文件。
+OpenCV 5.1 的 stereoRectify 对平移向量形状较严格，depth.py 已明确 reshape(3,1)，此处已实际跑通。
+其他设备接手时还需搬运模型、环境或重新安装，单独复制本项目不能包含这些外部依赖。
+
+四、相机当前设置与同步边界
+
+camera0
+  /dev/v4l/by-path/pci-0000:00:14.0-usb-0:3:1.0-video-index0
+  当前对应 /dev/video2
+camera1
+  /dev/v4l/by-path/pci-0000:00:14.0-usb-0:9:1.0-video-index0
+  当前对应 /dev/video4
+两台均为 Camera DSA，uvcvideo，设备报告相同序列号 SN0001，使用端口路径区分。
+当前双目参数的水平视差为负，相机 0 在校正坐标系中相当于右侧参考视角。物理左右位置还应遮挡镜头确认，不能凭 video 编号判断。
+两路都在 USB 2.0 链路，同属 xHCI 控制器。
+
+共同设置
+  1280×720、MJPG、30 fps，模型输入默认缩为 480×270。
+  手动曝光 100 个单位，单位为 0.1 ms，即曝光时长 10 ms。
+  白平衡 4600 K，焦点 220，增益 0。
+  brightness 0、contrast 32、saturation 64、hue 0、gamma 100。
+  50 Hz 防闪烁、sharpness 4、backlight compensation 16。
+  自动曝光、动态帧率、自动白平衡、连续自动对焦均关闭。
+以上设置已在设备读回核验，程序每次打开设备重新设置。
+相同控制数值下，两路实际亮度仍可能不同，需结合重叠视野检查。
+
+帧时间戳
+  V4L2 流测试显示 ts-monotonic、ts-src-soe，驱动标记为曝光开始时间。
+  该标记代表驱动声明，尚未用光学事件独立验证真实传感器曝光时刻。
+  实测两路差约 13 ms，30 秒采集测试中位数约 13.12 ms，P95 约 13.14 ms，最大约 13.38 ms，输出约 29.3 对/秒。
+  配对阈值现为 15 ms，不能把这个阈值称为“完全同步”。
+  改变两路软件启动间隔的测试，仍得到约 9～18 ms 的差距，尚未实现同刻曝光。
+  相同曝光时长不能保证曝光同时开始。共享硬件触发/同步接口是否存在尚未确认，需要设备资料或实物验证。
+  双目拍标定图、在线深度和标定坐标轴预览都已使用共同的时间戳配对入口。
+  取帧线程在退出时 join 尚无超时，若驱动 grab 永久挂起，退出可能阻塞，属于待健壮性检查项。
+
+五、当前使用的标定
+
+  calibration_runs/run_qv_duiw4/camera_parameters/
+详细报告
+  calibration_runs/run_qv_duiw4/camera_parameters/stereo_calibration.yaml
+原图
+  calibration_runs/run_qv_duiw4/frames/
+  calibration_runs/run_qv_duiw4/frames_pair/
+
+黑点板设置为 symmetric，7 列×6 行，横向与纵向圆心距均填 1 cm。
+标定尺寸、板平整程度和实际圆心距仍应由实物确认。
+单目采纳 15/16 张，RMS 分别为 0.05073/0.04747 px。
+双目采用 20 对图，RMS 0.17960 px。
+基线 3.79517 cm，平移单位为厘米。
+校正上下对齐误差中位数 0.13188 px，P95 0.36465 px。
+上述数字由当前报告读取，report 的 validation_data 为 calibration_images，属于拟合使用的照片。
+当前报告不能独立证明全画面、不同距离的测距精度。
+depth.py 使用 Q 重投影后除以 100 转为米。后续迁移注意保持单位。
+2026-11-24已将根目录旧camera_parameters及run_02cinypv、run_44bp79py、run_8upkjd56的历史参数收至deliverables/历史标定参数_2026-11-24.zip。工作区仅保留run_qv_duiw4基准轮次，depth.py默认也指向本轮。
+此前标定时有自动对焦。此次锁定 220 来自两路当时读回值，旧照片的实际焦点没有记录。
+换模型本身可以复用标定。焦点、分辨率、裁剪或镜头变化时，应重新验证内参适用性。
+
+六、已做的模型验证与局限
+
+run_qv_duiw4 第 0 对照片，480×270 匹配
+  RAFT 通过一致性筛选 86.1%，深度中位数 3.30 m。
+  结果已保存于 calibration_runs/run_qv_duiw4/depth_raft_preview/。
+
+同一批 20 对照片临时对比测试
+  第 1～19 对统计，SGBM 480 平均有效比例 81.24%。
+  RAFT 480 平均 84.27%，纯匹配正反向合批耗时平均约 41 ms。
+  RAFT 640 平均 81.93%，约 77 ms。默认因此选择 480。
+  前一条聊天把该统计概括为 20 对，实际汇总排除了用于预热的第 0 对。
+  临时脚本结果在本次会话工具输出，未另存完整评测报告，复现时按上述口径重新计算。
+
+现场实时 128 帧测试
+  约 19.6 fps，dt 中位数 12.8 ms、最大约 13.1 ms。
+  valid 中位数 54.2%，仍有很多无效区域。
+随后另一组现场测试中 valid 降至约 15%，SGBM 约 33%，场景/视野未存档，无法确定变化原因。
+试过 10/20 ms 曝光与增益 0/8/16，未得到足以解释或解决该下降的结果。
+测试结束已恢复配置的 10 ms、gain 0；现场稳定性和 80% 有效点目标均未完成。
+有效比例还随遮挡、纹理、光照和同步误差变化。应保存原始图对、时间戳与掩码再判断原因。
+已另用同批标定板圆心三角化深度对比模型，属于内部几何一致性检查，不能称为卷尺实测精度。
+最终测距精度尚未用已知真实距离验收。
+
+七、开源选型讨论进展
+
+Depth Anything 3
+  https://github.com/ByteDance-Seed/Depth-Anything-3
+  支持多视图和输入相机参数，本机尚未部署或评测。
+Fast-FoundationStereo
+  https://github.com/NVlabs/Fast-FoundationStereo
+  已阅读官方说明，本机尚未部署或评测，研究代码有非商业使用限制，商业路线另有模型和条款。
+RAFT-Stereo
+  已下载原版与官方实时权重，MIT 许可，已接入并跑通。
+Kalibr
+  https://github.com/ethz-asl/kalibr
+  https://github.com/ethz-asl/kalibr/wiki/Calibration-targets
+  支持对称黑点板和多相机标定。
+  仅提出作为更成熟标定工具的候选，尚未安装、迁移或生成新标定结果。
+  下一位 AI 需先评估本机依赖与现有静态图对导入方法，以及与当前 OpenCV 畸变模型的转换。
+  建议用独立照片、板覆盖区域和卷尺测距作对照，不能依据 stars 直接认定更准。
+
+八、Git 与交接核查
+
+原项目 origin 为 https://github.com/TemugeB/python_stereo_camera_calibrate.git。
+calib.py、README.md、calibration_settings.yaml 有未提交修改。
+depth.py、raft_matcher.py、stereo_capture.py、live_depth.sh，以及标定目录等为未跟踪项。
+本次接入没有创建提交，后续接手不要 reset/clean 丢失这些文件。
+交接核查时未发现 depth.py 或本次模型环境安装进程仍在运行。
+模型依赖 CUDA 可用状态已再次验证，最新离线深度文件存在。
+
+九、建议接手顺序
+
+1. 读本文件与当前配置，运行 bash live_depth.sh 核对两路画面、焦点和视野。
+2. 保存当前现场的原始图对和真实驱动时间戳，定位覆盖率低的原因，检查校正误差与亮度差。
+3. 用未参与拟合的新黑点板图和已知距离物体检验现有标定，特别检查锁焦后的变化。
+4. 结合用户最新决定再开展 Kalibr 对照，保留可复现的输入、版本与报告。
+5. 继续检查相机是否有硬件触发能力，按真实时间戳报告同步效果。
+6. 最终交付要明确现场帧率、有效比例、卷尺误差和适用距离，目前这些验收尚未全部完成。

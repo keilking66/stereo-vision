@@ -14,3 +14,17 @@ __pycache__/
 /active_calibration.txt
 /diagnostics/
 /deployment/matplotlib/
+
+# 归档仓库保留这两轮现成数据及活动指针；新采集默认仍忽略。
+!/calibration_runs/
+/calibration_runs/*
+!/calibration_runs/run_qv_duiw4/
+!/calibration_runs/run_qv_duiw4/**
+!/calibration_runs/run_88bqka7t/
+!/calibration_runs/run_88bqka7t/**
+!/active_calibration.txt
+# 保留已有现场诊断，新诊断默认忽略。
+!/diagnostics/
+/diagnostics/*
+!/diagnostics/basic_check_20261123_213019/
+!/diagnostics/basic_check_20261123_213019/**

@@ -1,0 +1,9 @@
+# Python自动生成缓存
+__pycache__/
+*.py[cod]
+
+# 可重新生成的默认输出
+/depth_output/
+/reproduction/
+/demo/verification/page*.png
+/demo/verification/browser_*.json
